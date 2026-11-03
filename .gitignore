@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.joblib
+*.pt
+*.npy
+*.npz
+AWID3_*.csv
