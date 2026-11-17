@@ -1,0 +1,24 @@
+\begin{tabular}{llrrr}
+\toprule
+Model & Actual & Pred. Evil Twin & Pred. Normal & Pred. Rogue AP \\
+\midrule
+RF Full & Evil Twin & 16,263 & 1 & 0 \\
+RF Full & Normal & 3 & 16,605 & 2 \\
+RF Full & Rogue AP & 0 & 0 & 194 \\
+RF Reduced & Evil Twin & 16,264 & 0 & 0 \\
+RF Reduced & Normal & 2 & 16,607 & 1 \\
+RF Reduced & Rogue AP & 0 & 0 & 194 \\
+KNN Full & Evil Twin & 16,224 & 40 & 0 \\
+KNN Full & Normal & 20 & 16,588 & 2 \\
+KNN Full & Rogue AP & 0 & 0 & 194 \\
+KNN Reduced & Evil Twin & 16,260 & 4 & 0 \\
+KNN Reduced & Normal & 6 & 16,604 & 0 \\
+KNN Reduced & Rogue AP & 0 & 0 & 194 \\
+CNN Full & Evil Twin & 16,075 & 189 & 0 \\
+CNN Full & Normal & 143 & 16,433 & 34 \\
+CNN Full & Rogue AP & 0 & 0 & 194 \\
+CNN Reduced & Evil Twin & 16,261 & 3 & 0 \\
+CNN Reduced & Normal & 18 & 16,560 & 32 \\
+CNN Reduced & Rogue AP & 0 & 0 & 194 \\
+\bottomrule
+\end{tabular}

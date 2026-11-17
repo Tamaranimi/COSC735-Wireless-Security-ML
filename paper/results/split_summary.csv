@@ -1,0 +1,4 @@
+partition,rows,normal,evil_twin,rogue_ap,source_files
+Training,162162,73976,87266,920,81
+Validation,17044,15551,1297,196,17
+Test,33068,16610,16264,194,18
