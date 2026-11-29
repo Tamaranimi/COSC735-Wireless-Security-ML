@@ -1,7 +1,8 @@
 from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
-ROOT=Path(__file__).resolve().parents[1]
+from run_paths import run_root, REPO
+ROOT = run_root()
 df=pd.read_csv(ROOT/'AWID3_FINAL_TEST_RESULTS.csv')
 
 def chart(column,ylabel,title,filename,ylim=None):

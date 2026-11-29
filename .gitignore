@@ -5,3 +5,10 @@ __pycache__/
 *.npy
 *.npz
 AWID3_*.csv
+/runs/
+!/results/AWID3_FINAL_TEST_RESULTS.csv
+!/results/AWID3_selected_features.csv
+!/results/AWID3_ABLATION22_TEST_RESULTS.csv
+!/results/AWID3_ablation22_features.csv
+!/paper/evidence/original/AWID3_*.csv
+!/paper/evidence/verification/AWID3_*.csv

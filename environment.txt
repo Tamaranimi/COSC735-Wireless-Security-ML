@@ -1,0 +1,15 @@
+Observed workstation environment — 2026-11-29
+Not independently established as the original experiment environment.
+ASUS Zenbook S14 UX5406AA; Intel Core Ultra 9 386H; 16 physical/logical cores
+31.38 GiB physical RAM reported; Windows 11 build 26300
+Python 3.13.14 (Microsoft Store)
+numpy 2.5.3
+pandas 3.0.6
+scikit-learn 1.9.1
+scipy 1.18.1
+joblib 1.6.0
+matplotlib 3.11.2
+torch 2.15.0+cpu
+CUDA unavailable; default intra-op and inter-op threads both 16
+pip check: No broken requirements found.
+These are observed versions, not a tested installation lock.

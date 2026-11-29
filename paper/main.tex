@@ -1,330 +1,1242 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=1in]{geometry}
-\usepackage{newtxtext,newtxmath}
-\usepackage{microtype}
-\usepackage{setspace}
-\usepackage{booktabs}
-\usepackage{graphicx}
-\usepackage{amsmath}
-\usepackage{array}
-\usepackage{longtable}
-\usepackage{tabularx}
-\usepackage{caption}
-\usepackage{subcaption}
-\usepackage{enumitem}
-\usepackage{fancyhdr}
-\usepackage{hyperref}
-\usepackage[backend=biber,style=apa,natbib=true,sorting=nyt]{biblatex}
-\addbibresource{references.bib}
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,letterpaper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
 \usepackage{xcolor}
-\usepackage{url}
-\usepackage{float}
-\usepackage{titlesec}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup{font=small,justification=centering,singlelinecheck=false}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{2} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  pdfcreator={LaTeX via pandoc}}
 
-\setstretch{1.28}
-\setlength{\parindent}{0.25in}
-\setlength{\parskip}{0.15em}
-\setlength{\emergencystretch}{3em}
-\setlist{nosep,leftmargin=*}
-\captionsetup{font=small,labelfont=bf}
-\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
-\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\author{}
+\date{}
 
+\usepackage[backend=biber,style=apa,natbib=true]{biblatex}
+\addbibresource{references.bib}
+\usepackage{fancyhdr}
 \setlength{\headheight}{14pt}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{COSC 735 Wireless Security Research Paper}
+\fancyhead[L]{COSC 735 Final Paper}
 \fancyhead[R]{Preprint}
 \fancyfoot[C]{\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
-
-\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,pdfauthor={Kenanagha Nimi},pdftitle={Resource-Efficient Machine Learning for Real-Time Evil Twin and Rogue Access Point Detection in Wireless Networks}}
-
 \begin{document}
 
-\begin{center}
-{\LARGE\bfseries Resource-Efficient Machine Learning for Real-Time Evil Twin and Rogue Access Point Detection in Wireless Networks\par}
-\vspace{0.7em}
-{\large Kenanagha Nimi\par}
-{Bowie State University, Department of Computer Science\par}
-{COSC 735 \quad Instructor: Dr. William Butler\par}
-{Date: November 29, 2026\par}
-\end{center}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering\vspace*{2in}
 
-\vspace{0.7em}
-\begin{abstract}
-Evil Twin and Rogue Access Point attacks remain important wireless-security threats because malicious or unauthorized access points can imitate or coexist with legitimate infrastructure. This study examines whether resource-efficient machine-learning models using reduced feature sets can preserve detection effectiveness while lowering false-positive rates, inference latency, and computational requirements. Using the AWID3 dataset, K-Nearest Neighbors (KNN), Random Forest (RF), and a one-dimensional Convolutional Neural Network (CNN) were evaluated under a source-aware train/validation/test design with no SourceFile overlap. Preprocessing produced 252 encoded features; training-only Random Forest importance selected the smallest subset reaching 95\% cumulative importance, yielding 28 features, an 88.89\% reduction. On the frozen 33,068-observation held-out test set, RF Reduced achieved 0.999909 accuracy, 0.999093 Macro F1, 0.000050 Macro FPR, and 0.004323 ms/sample. KNN Reduced achieved the highest Macro F1 (0.999797) while lowering latency from 0.337690 to 0.086818 ms/sample. CNN Reduced improved accuracy from 0.988932 to 0.998397 and reduced Macro FPR from 0.007009 to 0.000742. All six configurations detected all 194 Rogue AP test observations, although precision differed because of false positives. Overall, the reduced representation maintained or improved predictive performance while lowering inference cost across all three model families, supporting compact feature sets for real-time wireless-security monitoring within the limits of this AWID3 experiment.
-\end{abstract}
+\textbf{\Large Resource-Efficient Machine Learning for Real-Time Evil Twin and
+Rogue Access Point Detection in Wireless Networks}
 
-\noindent\textbf{Keywords:} Evil Twin; Rogue Access Point; AWID3; wireless intrusion detection; feature selection; Random Forest; KNN; CNN; resource-efficient machine learning.
+Kenanagha Nimi\\
+Department of Computer Science, Bowie State University\\
+COSC 735 Advanced Wireless Security --- Fall 2026 --- Final Research
+Paper
 
-\section{Introduction}
-Wireless networks have become essential infrastructure for universities, businesses, healthcare organizations, government agencies, and individuals. Their convenience and mobility also introduce security risks because wireless communication occurs over a shared medium that can be observed, imitated, and manipulated by nearby adversaries. Evil Twin and Rogue Access Point attacks are particularly important because they exploit trust in wireless infrastructure and can create unauthorized pathways into otherwise protected environments.
+Instructor: Dr. William Butler
 
-An Evil Twin attack occurs when an attacker creates a fraudulent wireless access point designed to resemble a legitimate network. The attacker may imitate recognizable properties such as the Service Set Identifier (SSID), channel, and other access-point characteristics so that users unknowingly connect to the malicious network. Once a victim connects, the attacker may be positioned to observe traffic, redirect users, manipulate communications, or facilitate credential theft. Rogue Access Points present a related problem. A rogue AP is an unauthorized access point operating within or near a protected environment. Such devices may be installed accidentally, intentionally by insiders, or deliberately by attackers. Because both threat types involve unauthorized wireless infrastructure, effective detection mechanisms must distinguish legitimate activity from malicious or unauthorized behavior.
+Date: November 29, 2026
+\vfill\end{titlepage}
+\setcounter{page}{2}
 
-Traditional wireless-security detection can rely on identifiers, signatures, or predefined rules. These mechanisms remain useful, but attackers can manipulate observable attributes such as SSIDs and MAC addresses. Machine learning offers a complementary approach because it can combine multiple physical, radio, frame, timing, and protocol characteristics. Seo et al. showed that clock skew, channel information, received signal strength, and duration can support Evil Twin detection \citep{seo2020}. Tian et al. demonstrated the feasibility of CNN-based Evil Twin detection using Wi-Fi signal characteristics \citep{tian2021}. These findings motivate a broader approach in which several wireless features are evaluated jointly rather than relying on one easily copied identifier.
+\section*{Abstract}\label{abstract}
 
-AWID3 provides a useful benchmark for this problem. Chatzoglou et al. introduced AWID3 to extend the AWID family to modern enterprise wireless environments, including WPA2 Enterprise, IEEE 802.11w protections, Wi-Fi 5, and attacks such as KRACK and Kr00k \citep{chatzoglou2021}. The dataset is distributed in pcap and CSV forms and contains hundreds of wireless and higher-layer protocol features. Da Silva et al. specifically demonstrated the relevance of AWID3 for Evil Twin analysis \citep{dasilva2023}. Its breadth is valuable, but the large heterogeneous feature space also creates practical concerns involving sparsity, redundancy, high cardinality, preprocessing cost, and deployment efficiency.
+Evil Twin and Rogue Access Point attacks remain important
+wireless-security threats because malicious or unauthorized access
+points can imitate or coexist with legitimate infrastructure. This study
+examined whether resource-efficient machine-learning models using
+reduced feature sets could preserve detection effectiveness while
+lowering false-positive rates and inference latency. Using AWID3,
+K-Nearest Neighbors (KNN), Random Forest (RF), and a one-dimensional
+Convolutional Neural Network (CNN) were evaluated under a source-aware
+train/validation/test design with no SourceFile overlap. Training-only
+feature selection reduced the encoded representation from 252 to 28
+features, an 88.89\% reduction. In the primary experiment on the frozen 33,068-observation test
+set, all three reduced models improved Macro F1, reduced Macro
+false-positive rate, and lowered per-sample inference latency relative
+to their full-feature counterparts. Reduced RF provided the strongest
+overall efficiency-performance balance, reduced KNN achieved the highest
+Macro F1, and reduced CNN improved substantially but remained weaker
+than the classical models. All six configurations detected the 194 Rogue
+AP test observations, although precision differed because of false
+positives. The findings support compact representations for
+resource-efficient wireless intrusion detection while remaining bounded
+by the source-aware AWID3 protocol and its limitations. A subsequent
+22-feature sensitivity analysis removed six timing/counter predictors;
+RF, KNN and CNN achieved Macro F1 of 0.999696, 0.999635 and 0.996682,
+respectively, with all 194 Rogue AP observations detected. This analysis
+does not establish external validity or eliminate all leakage risk. Subsequent verification supported the principal efficiency findings,
+although the CNN Macro F1 improvement was not reproduced (Appendix H).
 
-High classification accuracy alone does not establish that a detector is suitable for operational monitoring. A model can perform well on a benchmark while requiring many features, generating excessive false positives, or introducing unacceptable latency. These limitations matter in continuous monitoring because the detector may need to evaluate a large stream of observations while competing for CPU, memory, storage, and network resources. Feature reduction can therefore be useful when a compact subset retains the information required for detection while reducing the burden of preprocessing and classification.
+Keywords: Evil Twin, Rogue Access Point, AWID3, wireless intrusion
+detection, feature selection, Random Forest, KNN, CNN,
+resource-efficient machine learning
 
-This resource-efficiency question is especially important for edge devices, distributed sensors, embedded security appliances, and other constrained systems. Chatzoglou et al. found that compact expert-selected wireless feature sets can preserve strong intrusion-detection performance \citep{chatzoglou2022}. Li et al. reported that feature selection can reduce computational cost in intrusion-detection settings \citep{li2024}. Jayasekera et al. subsequently demonstrated an AWID3-based edge-deployed wireless IDS using a compact 27-feature representation \citep{jayasekera2026}. These studies support directly evaluating predictive performance and computational efficiency together.
+\clearpage\section{Introduction}\label{introduction}
 
-\subsection{Research Question}
-The study addresses the following question:
+Wireless networks have become essential infrastructure for universities,
+businesses, healthcare organizations, government agencies, and
+individuals. Their convenience and mobility also introduce security
+risks because wireless communication occurs over a shared medium that
+can be observed, imitated, and manipulated by nearby adversaries. Modern
+Wi-Fi attacks include unauthorized access points, Evil Twin behavior,
+and multi-channel man-in-the-middle techniques that can target protected
+wireless environments \citep{thankappan2024}.
 
-\begin{quote}
-\emph{Can resource-efficient machine-learning models using reduced feature sets maintain effective Evil Twin and Rogue Access Point detection while minimizing false-positive rates, inference latency, and computational requirements for real-time wireless-security monitoring?}
-\end{quote}
+An Evil Twin attack occurs when an attacker creates a fraudulent
+wireless access point designed to resemble a legitimate network. The
+attacker may imitate recognizable properties such as the Service Set
+Identifier (SSID) and other access-point characteristics so that users
+unknowingly connect to the malicious network. Once a victim connects,
+the attacker may be positioned to observe traffic, manipulate
+communications, redirect users, or facilitate credential theft. Rogue
+Access Points present a related security concern. A rogue AP is an
+unauthorized access point operating within or near a protected network
+environment. Such devices may be installed accidentally, intentionally
+by insiders, or deliberately by attackers. Because both Rogue AP and
+Evil Twin threats involve unauthorized wireless infrastructure,
+effective detection mechanisms must distinguish legitimate traffic from
+malicious or unauthorized behavior.
 
-\subsection{Objectives and Contributions}
-The study has five operational objectives: (1) construct and preprocess an AWID3 research dataset containing Normal, Evil Twin, and Rogue AP observations while preserving source provenance; (2) compare KNN, RF, and CNN within a consistent experimental framework; (3) determine whether a substantially reduced feature representation can maintain or improve full-feature detection performance; (4) evaluate computational efficiency using feature count, total inference time, and average per-sample latency; and (5) analyze false-positive behavior and class-specific performance with particular attention to the rare Rogue AP class.
+Traditional detection approaches may rely on identifiers, predefined
+rules, or known attack signatures, but wireless identifiers can be
+copied or manipulated. Machine-learning approaches instead allow
+multiple radio, frame, timing, and protocol characteristics to be
+evaluated jointly; prior work has shown that compact wireless feature
+sets can support effective access-point and intrusion detection
+\citep{amoordon2022,chatzoglou2022}. This motivates the
+present comparison of three distinct learning families using a common
+representation rather than relying on any single advertised access-point
+identifier.
 
-The resulting contribution is a controlled six-configuration comparison: full and reduced RF, KNN, and CNN models; a source-aware split that prevents direct SourceFile overlap; training-only preprocessing and feature selection; a frozen held-out test; and explicit analysis of latency, false-positive behavior, and rare-class errors.
+AWID3 provides a suitable benchmark for this study because it represents
+modern enterprise Wi-Fi traffic and exposes hundreds of wireless and
+higher-layer attributes. Its breadth is useful for intrusion-detection
+research but also creates practical problems involving dimensionality,
+sparsity, redundancy, and capture-specific metadata. Those
+characteristics make AWID3 appropriate for testing whether substantial
+feature reduction can preserve detection quality while lowering
+prediction cost.
 
-\subsection{Significance of the Study}
-The significance of this study lies in evaluating wireless intrusion detection as both a classification problem and a deployment-efficiency problem. High benchmark accuracy is valuable, but a practical detector must also limit false alarms, process observations quickly, and avoid unnecessary feature-processing overhead. Comparing full and reduced representations across three different model families provides evidence about whether dimensionality reduction can improve operational suitability without sacrificing detection quality, including performance on the rare Rogue AP class.
+Although high detection accuracy is desirable, accuracy alone does not
+determine whether a machine-learning model is appropriate for
+operational wireless-security monitoring. A model may classify a
+benchmark dataset correctly while requiring a large number of input
+features, producing excessive false alarms, consuming substantial
+computational resources, or introducing unacceptable inference delay. In
+a real-time monitoring environment, those constraints matter because the
+detector may need to evaluate a continuous stream of observations.
+Feature reduction can therefore be valuable if a compact subset
+preserves the information needed for detection while lowering the cost
+of preprocessing and classification.
 
-\subsection{Paper Organization}
-The remainder of the paper is organized as follows. Section 2 reviews related research and identifies the study gap. Section 3 describes the dataset and experimental protocol, Section 4 specifies the three model families and frozen-test procedure, and Section 5 defines the evaluation measures. Section 6 reports the held-out results, Section 7 discusses their implications and limitations, and Section 8 concludes the study. References are followed by appendices containing supporting audit details, the complete selected-feature list, confusion matrices, experimental-integrity controls, and repository information.
+The issue is particularly relevant for edge sensors, embedded monitoring
+systems, and distributed security appliances, where memory, processing
+capacity, feature-extraction cost, and alert-handling resources are
+limited. Recent Wi-Fi IDS research has therefore increasingly considered
+inference latency, model size, and edge deployment alongside predictive
+performance \citep{jayasekera2026,almalkawi2026}. The
+present study treats feature count, class-balanced predictive
+performance, false-positive behavior, and inference latency as a joint
+deployment problem. The detailed relationship to prior lightweight
+wireless IDS research is developed in Section 2.
 
-\section{Related Work and Research Gap}
-\subsection{Evil Twin and Rogue Access Point Detection}
-Evil Twin attacks imitate trusted wireless infrastructure, while Rogue APs introduce unauthorized access points into or near protected environments. Because SSIDs and MAC addresses can be copied, detection benefits from combining behavioral and physical characteristics. Seo et al. reported strong Evil Twin detection using clock skew, channel information, RSSI, and duration \citep{seo2020}. Amoordon et al. similarly showed that RF and KNN can detect fake access points using a compact collection of IEEE 802.11 management-frame and radiotap features \citep{amoordon2022}. These results reinforce the value of lightweight, interpretable wireless indicators.
+\subsection{Research Question}\label{research-question}
 
-CNN-based methods provide a different modeling perspective. Tian et al. used Wi-Fi signal characteristics with convolutional learning to distinguish Evil Twin behavior \citep{tian2021}. Deep models can represent nonlinear relationships, but their additional training and implementation cost means that operational evaluation should compare them directly with simpler classical methods rather than assuming that greater architectural complexity yields better deployment performance.
+Can resource-efficient machine-learning models using reduced feature
+sets maintain effective Evil Twin and Rogue Access Point detection while
+minimizing false-positive rates, inference latency, and computational
+requirements for real-time wireless-security monitoring?
 
-\subsection{AWID3 and Modern Wireless IDS Research}
-AWID3 includes modern enterprise wireless traffic and hundreds of attributes drawn from wireless and higher-layer protocols \citep{chatzoglou2021}. Its richness supports realistic intrusion-detection research, but also creates preprocessing challenges involving sparse variables, constants, numeric-like strings, high-cardinality content fields, and capture-specific information. Da Silva et al. confirmed AWID3's relevance for Evil Twin analysis \citep{dasilva2023}. More recently, \citet{solpan2026} evaluated multiclass AWID3 intrusion detection with engineered representations and classical classifiers, showing that carefully designed feature representations can remain computationally efficient while supporting strong multiclass performance.
+\subsection{Significance of the
+Study}\label{significance-of-the-study}
 
-\subsection{Feature Selection and Lightweight Detection}
-Feature selection is central to resource-efficient intrusion detection because network datasets often contain variables that are redundant, sparse, noisy, or expensive to process. Chatzoglou et al. showed that compact expert-selected 802.11 features can retain strong detection performance \citep{chatzoglou2022}. Li et al. compared feature selection and feature extraction for intrusion detection and linked dimensionality reduction to lower computational cost \citep{li2024}. Bhutta et al. emphasized lightweight real-time Wi-Fi intrusion detection \citep{bhutta2024}, while Saini et al. developed a real-time IDS for WPA3 enterprise networks \citep{saini2022}. Jayasekera et al. used a compact AWID3 representation for edge deployment \citep{jayasekera2026}. Kumar et al. further examined Rogue AP detection on resource-constrained hardware, explicitly framing the problem as an efficiency-versus-accuracy tradeoff \citep{kumar2026}.
+The significance of this research lies in its emphasis on practical
+detection efficiency rather than classification accuracy alone. Wireless
+intrusion-detection research often reports predictive metrics without
+fully quantifying the operational cost of processing large feature
+spaces. A deployable system must consider how quickly classifications
+can be produced, how many features must be processed, how frequently
+benign activity is incorrectly identified as malicious, and how much
+computational effort is required.
 
-These studies collectively suggest that a high-dimensional feature space should not automatically be treated as superior. A smaller representation can reduce memory traffic, preprocessing work, distance computation, and model execution time. However, feature reduction may affect model families differently. KNN pays much of its computational cost at prediction time, RF can benefit from removal of noisy or uninformative dimensions, and CNNs may respond differently depending on how well encoded tabular features align with convolutional inductive bias.
+The study evaluates three substantially different learning strategies:
+KNN as a distance-based lazy learner, Random Forest as a tree-based
+ensemble, and CNN as a neural approach. Each algorithm is tested with
+the same full and reduced representations, allowing a controlled
+comparison of how dimensionality affects different model families. This
+design is especially important because feature reduction can affect
+models differently: distance calculations may become substantially
+cheaper for KNN, tree ensembles may benefit from removing noisy
+dimensions, and neural models may become easier to train when redundant
+inputs are removed.
 
-\subsection{Class Imbalance, False Positives, and Evaluation Reliability}
-Intrusion-detection results can be misleading when evaluation relies only on overall accuracy. In this study, Rogue AP observations are rare relative to Normal and Evil Twin traffic. A detector can therefore achieve high accuracy while performing poorly on the rare class. Macro F1, class-specific confusion matrices, and false-positive rates are more informative because they expose uneven performance. False positives are operationally important: each benign observation classified as malicious can consume analyst attention and lower trust in the alerting system.
+The study also gives special attention to Rogue AP detection because
+Rogue AP traffic is rare in the selected AWID3 collections. Evaluating
+only overall accuracy could hide weaknesses in a rare class, so the
+study emphasizes Macro F1, class-specific confusion matrices, and
+false-positive behavior. The resulting analysis is intended to provide a
+more realistic assessment of whether high benchmark performance
+translates into a useful alerting system.
 
-Evaluation leakage is another concern. Random row-level splits can distribute closely related capture chunks across training and testing, creating unrealistically favorable results. The present work therefore uses SourceFile-aware grouping to eliminate direct source-file overlap between train, validation, and test partitions. This is stricter than a fully random split, although it does not guarantee complete session-, device-, or environment-level independence.
+\subsection{Research Objectives}\label{research-objectives}
 
-\subsection{Research Gap}
-Prior work establishes the feasibility of machine learning for Evil Twin detection, demonstrates the usefulness of AWID3, and motivates compact feature representations. Fewer studies, however, compare full and reduced representations across classical and neural models for a combined Normal/Evil Twin/Rogue AP task under source-aware separation while also reporting inference latency and rare-class false-positive behavior. This study addresses that gap through six frozen configurations, training-only feature selection, held-out testing, repeated latency measurement, and explicit Rogue AP error analysis.
+1. Construct and preprocess a research dataset derived from AWID3
+containing Normal, Evil Twin, and Rogue AP observations while preserving
+source provenance.
 
-\section{Data and Experimental Protocol}
-\subsection{Research Dataset Construction}
-The research dataset was derived from AWID3. A recursive scan identified 116 relevant CSV chunks: 76 associated with Evil Twin traffic and 40 associated with Rogue AP traffic. All 104,827 Evil Twin and 1,310 Rogue AP attack observations were retained. To avoid a dataset dominated by Normal traffic, 106,137 Normal observations were sampled to match the total number of attack observations, producing a balanced attack-versus-normal research dataset of 212,274 rows. A \texttt{SourceFile} field was retained for provenance, splitting, and audit purposes, but was never used as a model input.
+2. Compare the predictive effectiveness of KNN, Random Forest, and CNN
+under a consistent experimental framework.
 
-\subsection{Source-Aware Split}
-The study used a group-based split rather than unconstrained row-level randomization. Candidate splits were searched while preserving SourceFile exclusivity and ensuring that the rare Rogue AP class remained represented in validation and test. The selected split used random seed 121 and required at least 150 Rogue AP observations in both validation and test. Table~\ref{tab:split} summarizes the final partitions.
+3. Determine whether a substantially reduced feature representation can
+maintain or improve the detection performance achieved with the full
+representation.
 
-\begin{table}[H]
+4. Evaluate computational efficiency using feature count, total
+inference time, and average per-sample latency.
+
+5. Analyze false-positive behavior and class-specific performance, with
+particular attention to the rare Rogue AP class.
+
+The resulting contribution is a controlled six-configuration comparison
+of full and reduced Random Forest, KNN, and CNN models; a source-aware
+split that prevents direct SourceFile overlap; training-only
+preprocessing and feature selection; a frozen held-out test; and
+explicit analysis of latency, false-positive behavior, rare-class
+errors, and the tradeoff between predictive quality and deployment
+efficiency.
+
+\subsection{Organization of the
+Paper}\label{organization-of-the-paper}
+
+The remainder of the paper is organized as follows. Section 2 reviews relevant research, synthesizes existing approaches, and identifies the research gap. Section 3 presents the methodology, including dataset construction, source-aware partitioning, preprocessing, feature selection, model development, validation, evaluation metrics, statistical-analysis choices, reproducibility controls, and the subsequent 22-feature timing/counter leakage-sensitivity ablation (Section 3.15). Section 4 presents the primary held-out results, computational efficiency, class-specific findings, and the ablation results (Section 4.4). Section 5 discusses the findings in relation to prior research, resource-constrained deployment, threats to validity, limitations, and future research. Section 6 concludes the study.
+
+The references are followed by Appendices A--I, which provide dataset and preprocessing summaries, the exact selected-feature list, reproducibility artifacts, confusion matrices, the threat model, experimental integrity controls, end-to-end reproduction verification (Appendix H), and the response to instructor feedback (Appendix I).
+
+\section{Literature Review}\label{literature-review}
+
+\subsection{Evil Twin and Rogue Access Point Detection: From
+Identifiers to Multi-Feature
+Evidence}\label{evil-twin-and-rogue-access-point-detection-from-identifiers-to-multi-feature-evidence}
+
+The literature converges on a central limitation of identifier-based
+detection: an adversary can imitate visible properties such as an SSID
+or MAC address, so stronger detection requires evidence that is harder
+to copy consistently. \citet{seo2020} approached this problem through
+multiple AP characteristics, combining clock skew, channel, received
+signal strength, and duration. \citet{amoordon2022} reached a related
+conclusion from a different experimental design, using management-frame
+and radiotap characteristics such as frame interval, received signal
+strength, sequence-number gap, and frame subtype to detect fake access
+points and other IEEE 802.11 attacks. Although the two studies use
+different datasets and detection settings, both motivate the use of wireless behavior and physical-layer or timing information beyond a single advertised identifier.
+
+This agreement is important for the present study because the retained
+AWID3 features are similarly dominated by radio, timing, frame-control,
+and PHY-related information rather than raw identifiers. However, prior
+Evil Twin studies often evaluate a narrower threat model, a limited
+number of access points, or a different data-generation process. Their
+strong reported accuracy therefore motivates feature design but cannot
+establish how the same strategy behaves under a combined Normal/Evil
+Twin/Rogue AP task with source-aware separation.
+
+\subsection{Neural and Classical Models: Accuracy Is Not the Only
+Design
+Criterion}\label{neural-and-classical-models-accuracy-is-not-the-only-design-criterion}
+
+\citet{yonbawi2025} evaluated MLP and CNN models across AWID and AWID3
+to study transferability across wireless-network settings. Their
+analysis found that CNN performed better than MLP in their transferability experiments, and they discuss the effects of AWID3 class imbalance on classification errors.
+\citet{ledwo2026} broadened the evaluation problem further by
+comparing Wi-Fi intrusion-detection models using predictive metrics,
+confusion matrices, training and inference times, model size, feature
+explanations, and adversarial robustness. Together, these studies
+support the use of CNN as a meaningful comparator but also reinforce
+that accuracy alone is insufficient for judging operational suitability.
+
+That distinction is particularly relevant to the present comparison.
+KNN, Random Forest, and CNN have substantially different computational
+behavior: KNN shifts much of its cost to inference, Random Forest
+evaluates ensembles of decision paths, and CNNs can exploit local
+structure when the input representation contains meaningful neighborhood
+relationships. Comparing all three on exactly the same full and reduced
+encoded representations isolates how dimensionality affects different
+learning strategies without assuming that model complexity itself
+guarantees better deployment suitability.
+
+\subsection{AWID3 and the Problem of Evaluation
+Realism}\label{awid3-and-the-problem-of-evaluation-realism}
+
+AWID3 extends the AWID family to modern enterprise wireless environments
+and includes hundreds of attributes spanning IEEE 802.11 and
+higher-layer protocols \citep{chatzoglou2021}. \citet{dasilva2023}
+examined Evil Twin identification using AWID3, while
+\citet{olpan2026} used engineered temporal representations and
+classical classifiers for multiclass AWID3 intrusion detection.
+Together, these studies establish AWID3 as a useful modern benchmark,
+but they also illustrate an important methodological issue: results
+depend heavily on preprocessing, representation design, attack
+selection, and partitioning strategy.
+
+A benchmark can produce optimistic estimates when closely related
+observations are randomly distributed across training and testing.
+\citet{chatzoglou2022} explicitly warned that Wi-Fi IDS research can
+appear highly effective when feature and validation assumptions are not
+carefully controlled. The present study responds to that concern by
+preserving SourceFile provenance and enforcing zero SourceFile overlap
+among training, validation, and test partitions. This grouping is
+stricter than unconstrained row-level randomization, although it does
+not guarantee complete session-, device-, or environment-level
+independence.
+
+\subsection{Feature Reduction and Lightweight Intrusion
+Detection}\label{feature-reduction-and-lightweight-intrusion-detection}
+
+The strongest point of agreement across the lightweight IDS literature
+is that large feature spaces are not automatically desirable. \citet{chatzoglou2022} showed that a compact expert-selected set of 16 wireless
+features could support high detection performance across shallow and
+deep learning approaches. \citet{li2024}, working in IoT intrusion
+detection rather than specifically Wi-Fi, compared feature selection
+with feature extraction and found that feature-reduction strategy
+changes both predictive performance and runtime. \citet{bhutta2024}
+likewise framed Wi-Fi IDS design around the need for lightweight
+real-time classification rather than accuracy alone.
+
+More recent work moves this argument closer to deployment. \citet{jayasekera2026} evaluated lightweight wireless IDS models on edge hardware
+using a compact AWID3 representation, whereas \citet{kumar2026}
+explicitly designed Rogue AP detection for resource-constrained edge
+devices and reported hardware-level timing. \citet{saini2022}
+similarly emphasized real-time intrusion detection in WPA3-enabled
+enterprise networks. These studies differ substantially in attack
+classes, hardware, feature engineering, and evaluation protocols, but
+collectively shift the research question from \textquotesingle Can
+machine learning detect wireless attacks?\textquotesingle{} toward
+\textquotesingle Can the detector operate accurately and efficiently
+under realistic resource constraints?\textquotesingle{}
+
+\subsection{Class Imbalance, False Positives, and Evaluation
+Reliability}\label{class-imbalance-false-positives-and-evaluation-reliability}
+
+Intrusion-detection results can be misleading when evaluation relies
+mainly on overall accuracy. AWID3 is substantially imbalanced across
+attack families, and \citet{olpan2026} examine multiclass detection on imbalanced AWID3 data. \citet{yonbawi2025} discuss class imbalance and misclassifications in AWID3 transferability experiments. For the present three-class
+task, Macro F1, class-specific confusion matrices, and false-positive
+rates are therefore more informative than accuracy alone because they
+expose uneven behavior that aggregate accuracy can conceal.
+
+\subsection{Critical Synthesis of Prior
+Work}\label{critical-synthesis-of-prior-work}
+
+Viewed together, prior studies reveal three recurring tensions. First,
+richer feature spaces may increase representational capacity but can
+also introduce redundancy, sparsity, high-cardinality artifacts, and
+additional acquisition or transformation cost. Second, more complex
+models may capture nonlinear structure but can be less attractive when
+simpler models achieve comparable accuracy with lower latency and easier
+deployment. Third, benchmark accuracy can obscure operational weaknesses
+when rare-class behavior, false positives, leakage controls, and runtime
+are not reported together. The literature therefore supports evaluating
+feature count, predictive quality, false-positive behavior, and
+computational cost as a joint design problem rather than as independent
+objectives.
+
+The studies also leave an unresolved cross-model question. Expert
+feature selection has been shown to work well for Wi-Fi IDS,
+edge-oriented systems have demonstrated that compact representations are
+practical, and both classical and neural models have individually
+achieved strong results. Within the studies reviewed here, limited evidence addresses whether the same reduced
+representation improves multiple model families under one controlled
+source-aware protocol while simultaneously reporting Macro F1, Macro
+FPR, rare-class errors, and inference latency. That unresolved issue
+defines the specific gap addressed here.
+
+\subsection{Research Gap and Study
+Contribution}\label{research-gap-and-study-contribution}
+
+This study addresses the gap through six frozen configurations: full and
+reduced Random Forest, KNN, and CNN. Feature selection is performed only
+on training data, the reduced representation is held constant across
+model families, SourceFile overlap is eliminated across partitions, and
+the held-out test is evaluated only after model and preprocessing
+decisions are frozen. The analysis therefore extends prior work by
+asking not only whether a compact representation remains accurate, but
+whether the same reduction produces consistent changes in class-balanced
+performance, false-positive behavior, and inference cost across
+substantially different learning algorithms.
+
+\par\medskip\noindent\makebox[\linewidth][c]{\includegraphics[width=\linewidth,height=.82\textheight,keepaspectratio]{vector/Table_1.pdf}}\par\medskip
+
+\section{Methodology}\label{methodology}
+
+\subsection{Research Design}\label{research-design}
+
+This study used an experimental supervised-learning design to evaluate
+whether reduced feature sets could support effective and
+resource-efficient detection of Evil Twin and Rogue Access Point
+attacks. Three algorithms---KNN, Random Forest, and CNN---were evaluated
+under full and reduced feature representations. The full and reduced
+variants of each model were compared on the same held-out test
+partition, making feature count the primary controlled difference within
+each algorithm family.
+
+The experimental sequence was designed to protect the final test set.
+Dataset construction and source-aware splitting were completed first.
+Preprocessing transformations were fitted on training data only. Feature
+ranking and reduction were also performed exclusively on training data.
+Validation data were used for development-stage evaluation. Only after
+the model configurations were frozen were the six models evaluated on
+the held-out test set. No primary model or feature decisions were
+changed after test results were observed. The subsequent 22-feature
+ablation was a separate post-primary sensitivity analysis on the same
+test partition, not independent external validation.
+
+\subsection{Dataset and Research Dataset
+Construction}\label{dataset-and-research-dataset-construction}
+
+The study used AWID3. A recursive scan identified 116 relevant CSV
+chunks: 76 Evil Twin and 40 Rogue AP. All 104,827 Evil Twin and 1,310
+Rogue AP attack observations were retained. A total of 106,137
+Normal-labeled observations from the assembled AWID3 extraction were
+sampled to match the combined attack count, producing 212,274 rows.
+SourceFile provenance was retained for every observation so the exact
+source grouping remained auditable during partitioning, and SourceFile
+was excluded from the predictive features. The paper does not assume
+that Normal traffic originated from a separate Normal-only capture; the
+reproducibility artifacts retain the source-group assignments used by
+the experiment.
+
+\subsection{Source-Aware Train, Validation, and Test
+Split}\label{source-aware-train-validation-and-test-split}
+
+The study used a group-based source-aware split rather than randomly
+distributing rows across partitions. Candidate splits were searched
+while preserving source exclusivity and ensuring that the rare Rogue AP
+class remained represented in validation and test. The selected split
+used random seed 121 and required at least 150 Rogue AP observations in
+each of validation and test. Table 2 summarizes the final source-aware
+train, validation, and test partitions.
+
+\par\medskip\noindent\makebox[\linewidth][c]{\includegraphics[width=\linewidth,height=.82\textheight,keepaspectratio]{vector/Table_2.pdf}}\par\medskip
+
+The final training partition contained 162,162 observations from 81
+source files: 87,266 Evil Twin, 73,976 Normal, and 920 Rogue AP. The
+validation partition contained 17,044 observations from 17 source files:
+1,297 Evil Twin, 15,551 Normal, and 196 Rogue AP. The test partition
+contained 33,068 observations from 18 source files: 16,264 Evil Twin,
+16,610 Normal, and 194 Rogue AP. Source overlap was zero between
+training and validation, training and test, and validation and test.
+
+The validation class distribution is noticeably different from the
+training and test distributions because source grouping was prioritized
+over forcing identical row-level class proportions. This distribution
+shift is documented rather than concealed because it reflects the
+consequences of preserving source-level separation.
+
+\subsection{Initial Cleaning and Leakage
+Control}\label{initial-cleaning-and-leakage-control}
+
+Initial cleaning removed 50 empty columns, 40 constant columns, 10
+raw/leakage-risk fields, and 7 address/identifier fields, leaving 146
+candidate predictors after excluding Label and SourceFile. The goal was
+to reduce obvious leakage and capture-specific memorization before
+encoding.
+
+\subsection{Numeric Conversion and High-Cardinality
+Handling}\label{numeric-conversion-and-high-cardinality-handling}
+
+A naive one-hot encoding attempt produced 204,780 dimensions, revealing
+numeric-like strings and excessively high-cardinality text fields.
+Forty-six numeric-like columns were explicitly coerced to numeric, 17
+high-cardinality/content-oriented fields were removed, and six
+training-empty variables were dropped using training data only. The
+final raw representation contained 123 predictors: 83 numeric and 40
+categorical.
+
+\subsection{Encoding and Scaling}\label{encoding-and-scaling}
+
+The preprocessing pipeline was fitted exclusively on training data.
+Numeric variables were imputed using the training median and
+standardized using StandardScaler. Categorical variables were imputed
+using the most frequent training value and encoded using OneHotEncoder
+with unknown-category handling enabled and a minimum frequency of five.
+The fitted transformations were then applied unchanged to validation and
+test partitions.
+
+This procedure produced 252 encoded features in the full representation.
+Label and SourceFile were excluded as predictors throughout the model
+pipeline. The fitted V3 preprocessor and the corresponding feature-name
+list were frozen before feature selection and final testing.
+
+\subsection{Feature Selection}\label{feature-selection}
+
+{\raggedright
+Feature selection used Random Forest importance calculated exclusively
+on the encoded training data. The ranking model used 200 trees,
+random\_state=42, n\_jobs=-1, and
+class\_weight=\textquotesingle balanced\_subsample\textquotesingle.
+Features were ranked by importance, and the smallest
+prefix reaching at least 95\% cumulative importance was retained. The
+95\% rule was used as a pre-specified engineering heuristic to preserve
+most of the training-ranked importance while forcing a substantial
+reduction in dimensionality; it is not claimed to be an optimal
+threshold. The criterion was fixed before the held-out test was
+evaluated.\par}
+
+The procedure retained 28 of the 252 encoded features, corresponding to
+an 88.89\% reduction in dimensionality and cumulative importance of
+0.9501. The selected representation included wireless protection status,
+radio duration, signal strength, radiotap timing and signal fields,
+frame length, data rate, WLAN frame type and subtype, PHY information,
+and selected encoded categorical indicators. The same 28-feature subset
+was used for all reduced models.
+
+\subsection{Random Forest Model}\label{random-forest-model}
+
+The Random Forest classifier used 200 trees, random\_state=42, parallel
+execution, and balanced\_subsample class weighting. Two configurations
+were trained: RF Full using all 252 encoded features and RF Reduced
+using the selected 28 features. Feature count and inference latency were
+emphasized alongside predictive metrics.
+
+\subsection{K-Nearest Neighbors
+Model}\label{k-nearest-neighbors-model}
+
+The KNN model used k=5 neighbors, distance weighting, Minkowski distance
+with p=2 (Euclidean distance), and parallel execution where supported.
+k=5 was kept as a fixed small-neighborhood baseline rather than being
+tuned on the held-out test; distance weighting gives closer neighbors
+greater influence and reduces the effect of more distant boundary
+points. The study does not claim that k=5 is globally optimal. Full and
+reduced configurations used 252 and 28 features respectively. Because
+KNN is a lazy learner, model fit time is not a meaningful measure of its
+computational burden relative to the other algorithms; inference time is
+more informative because the classifier performs neighbor comparisons at
+prediction time.
+
+\subsection{Convolutional Neural Network
+Model}\label{convolutional-neural-network-model}
+
+The CNN was implemented in PyTorch and evaluated on CPU. The
+architecture used a Conv1d layer from one input channel to 32 channels
+with kernel size 3 and padding 1, followed by batch normalization, ReLU
+activation, and max pooling. A second Conv1d layer expanded to 64
+channels and was followed by batch normalization, ReLU, and adaptive
+average pooling. The pooled representation was flattened and passed
+through a 64-to-32 fully connected layer, ReLU, dropout of 0.20, and a
+final 32-to-3 classification layer.
+
+Training used Adam optimization with learning rate 0.001, batch size
+256, maximum 15 epochs, patience 3, and cross-entropy loss with
+training-derived class weights. Training class counts were 87,266 Evil
+Twin, 73,976 Normal, and 920 Rogue AP, producing approximate class
+weights of 0.619416, 0.730696, and 58.754348 respectively. The same
+architecture and settings were used for the full and reduced feature
+configurations. PyTorch's random seed was set to 42 before training each CNN configuration. Strict deterministic execution was not explicitly enforced. Differences in software environments, numerical preprocessing, or computational operations may affect exact reproducibility. The subsequent frozen-mode verification produced different CNN classification outcomes despite retaining the documented seed and model settings; the causes were not independently isolated (Appendix H).
+
+\subsection{Validation and Frozen Test
+Procedure}\label{validation-and-frozen-test-procedure}
+
+The six full/reduced configurations were first evaluated on validation
+data. The reduced RF achieved perfect validation classification in this
+split, the reduced KNN produced Macro F1 of 0.998750, and the reduced
+CNN produced Macro F1 of 0.987585. These results confirmed that the
+reduced representation remained viable across model families. The
+feature threshold and algorithm settings were then frozen.
+
+Final evaluation loaded the six frozen models and applied them to the
+untouched 33,068-row test partition without retraining. Inference timing
+was repeated five times per model, and both average and median times
+were retained. No primary feature, preprocessing, class-weight,
+architecture, or hyperparameter changes were made after the final test
+results were observed.
+
+\subsection{Evaluation Metrics and Statistical
+Analysis}\label{evaluation-metrics-and-statistical-analysis}
+
+The evaluation emphasizes class-balanced metrics and operational cost.
+For a one-versus-rest class, precision, recall, and F1 are defined as
+follows.
+
+\begin{equation}\mathrm{Precision}=\frac{TP}{TP+FP}\end{equation}
+
+\begin{equation}\mathrm{Recall}=\frac{TP}{TP+FN}\end{equation}
+
+\begin{equation}F_1=2\frac{\mathrm{Precision}\cdot\mathrm{Recall}}{\mathrm{Precision}+\mathrm{Recall}}\end{equation}
+
+\begin{equation}\mathrm{FPR}=\frac{FP}{FP+TN}\end{equation}
+
+Macro F1 is the arithmetic mean of the three class-specific F1 values.
+Macro FPR is the arithmetic mean of the three class-specific
+false-positive rates. Accuracy and weighted F1 are retained as
+supplementary summary statistics because they remain useful for overall
+context, while macro metrics receive greater emphasis because the Rogue
+AP class is rare.
+
+Computational efficiency is represented by feature count, total held-out
+inference time, and average latency per sample. Per-sample latency is
+calculated as:
+
+\begin{equation}\mathrm{Latency}_{\mathrm{sample}}=\frac{\text{Average inference time}}{33{,}068}\end{equation}
+
+Inference was repeated five times for each frozen model to reduce
+sensitivity to a single timing measurement; both average and median
+total inference times were saved. The same workstation and frozen test
+set were used for all six configurations, so the timing comparisons are
+internally consistent even though absolute latency remains
+hardware-dependent.
+
+No inferential significance test is reported for the final
+classification metrics because the study uses one fixed, source-aware
+held-out test partition rather than repeated independently sampled test
+sets. Accordingly, differences in test accuracy, Macro F1, and FPR are
+interpreted descriptively. The five timing repetitions characterize
+runtime stability on the study workstation but are not treated as
+independent model-performance replications. This distinction avoids
+overstating statistical certainty from a single held-out corpus and
+directly addresses statistical-conclusion validity.
+
+\subsection{Reproducibility and Ethical
+Considerations}\label{reproducibility-and-ethical-considerations}
+
+Reproducibility was supported through fixed random seeds, preserved
+preprocessing artifacts, saved feature-name lists, saved model files,
+validation and test result CSVs, and scripts for dataset construction,
+preprocessing, feature selection, model training, and final evaluation.
+The experiment used publicly available and anonymized AWID3 data; no
+human participants were recruited and no personally identifiable
+information was collected by the researcher.
+
+\subsection{Source Code and
+Repository}\label{source-code-and-repository}
+
+The implementation repository is
+\url{https://github.com/Tamaranimi/COSC735-Wireless-Security-ML}. The numbered
+scripts cover source-aware splitting, feature preparation, selection,
+model training, evaluation, figure generation and ablation. The updated
+local pipeline supports frozen-feature and dynamic selection modes; new
+outputs are isolated from archived results. Appendix D describes the
+artifacts and Appendix H reports the frozen-mode verification.
+
+\subsection{Timing/Counter-Feature Leakage-Sensitivity
+Ablation}\label{timingcounter-feature-leakage-sensitivity-ablation}
+
+To test whether the strongest reduced-model results depended on
+capture-time or counter-like variables, a targeted leakage-sensitivity
+ablation was run after the primary experiment. The ablation began from
+the frozen 28-feature representation used in the reported reduced
+models; feature selection was not rerun. Six encoded predictors were
+removed: numeric\_\_radiotap.timestamp.ts, numeric\_\_radiotap.mactime,
+numeric\_\_wlan\_radio.timestamp, numeric\_\_wlan\_radio.end\_tsf,
+numeric\_\_wlan\_radio.start\_tsf, and numeric\_\_tcp.seq. This produced
+a 22-feature representation. The same frozen seed-121 source-aware split
+(162,162 training, 17,044 validation, and 33,068 test observations) and
+the same RF, KNN, and CNN model settings were retained. RF used 200
+trees with balanced\_subsample class weighting; KNN used k=5 with
+distance weighting and Euclidean distance; and CNN used the same
+architecture, weighted cross-entropy, Adam learning rate 0.001, batch
+size 256, maximum 15 epochs, and patience-3 early stopping. No test-set
+results were used for model selection. The ablation was executed locally
+on the same project system and saved to separate model and result files
+so the primary 28-feature experiment remained unchanged.
+
+\section{Results}\label{results}
+
+The primary results presented in this section were obtained from the
+frozen six-model evaluation on the untouched held-out test set. The test
+set contained 33,068 observations from source files that were not used
+in training or validation. The three classes were 16,610 Normal, 16,264
+Evil Twin, and 194 Rogue AP. Results are reported for both full and
+reduced feature representations to directly evaluate the effect of
+reducing the encoded feature space from 252 to 28 dimensions. Section
+4.4 reports the subsequent sensitivity analysis.
+
+\subsection{Overall Held-Out Test
+Performance}\label{overall-held-out-test-performance}
+
+\par\medskip\noindent\makebox[\linewidth][c]{\includegraphics[width=\linewidth,height=.82\textheight,keepaspectratio]{vector/Table_3.pdf}}\par\medskip
+
+In the primary experiment, all three reduced configurations achieved higher Macro F1, lower Macro FPR, and lower average per-sample latency than their full-feature counterparts. The subsequent frozen-mode verification preserved the accuracy, false-positive, and latency improvements, but CNN Macro F1 decreased from 0.981202 to 0.953556 with reduction (Appendix H). Thus, the primary classification-quality improvement was not uniformly reproduced.
+
+\subsection{Model-Specific Findings}\label{model-specific-findings}
+
+RF Reduced provided the strongest overall efficiency-accuracy tradeoff,
+improving accuracy to 0.999909 while cutting latency by about 48.1\% and
+halving Macro FPR. KNN Reduced achieved the highest Macro F1 (0.999797)
+and reduced latency by about 74.3\%, with no false Rogue AP predictions.
+In the primary experiment, CNN Reduced also improved substantially over CNN Full, increasing
+accuracy to 0.998397 and reducing Macro FPR by about 89.4\%, although it
+still produced more false Rogue AP alerts than the classical models.
+
+\par\medskip\noindent\makebox[\linewidth][c]{\includegraphics[width=\linewidth,height=.82\textheight,keepaspectratio]{vector/Table_4.pdf}}\par\medskip
+
+\subsection{Effect of Feature
+Reduction}\label{effect-of-feature-reduction}
+
+In the primary experiment, reducing the encoded representation from 252 to 28 features increased Macro F1 and lowered Macro FPR and inference latency for every model family. KNN showed the largest proportional latency reduction, while RF Reduced had the lowest absolute latency and KNN Reduced the highest Macro F1. Figures 1--3 summarize the primary results. Appendix H shows that the CNN Macro F1 gain was not reproduced.
+
+\begin{figure}[!htbp]
 \centering
-\caption{Source-aware train, validation, and test split.}
-\label{tab:split}
-\input{tables/table_split.tex}
-\end{table}
-
-The training partition contains 162,162 observations from 81 source files; validation contains 17,044 observations from 17 source files; and test contains 33,068 observations from 18 source files. Source overlap is zero between every pair of partitions. The validation distribution is intentionally not forced to mirror the training and test distributions because source grouping was prioritized over row-level class balancing. This distribution shift is documented as a limitation rather than hidden through resampling after the split.
-
-\subsection{Leakage Control and Preprocessing}
-Initial cleaning removed 50 completely empty columns, 40 constant columns, 10 raw or leakage-risk fields, and 7 address or identifier fields. After excluding the label and SourceFile, 146 candidate predictors remained. A naive one-hot encoding attempt produced 204,780 dimensions, revealing that several apparent categorical fields contained numeric-like values or extremely high-cardinality content. To control this explosion, 46 numeric-like columns were explicitly coerced to numeric, 17 high-cardinality/content-oriented fields were removed, and six variables that were empty in training after conversion were dropped. The final raw model representation contained 123 predictors: 83 numeric and 40 categorical.
-
-All transformation objects were fitted exclusively on training data. Numeric variables were imputed with the training median and standardized. Categorical variables were imputed with the most frequent training value and one-hot encoded with unknown-category handling and a minimum category frequency of five. The fitted transformations were then applied unchanged to validation and test. This produced 252 encoded features in the full representation.
-
-\subsection{Feature Selection}
-Feature selection used Random Forest importance computed only on the encoded training data. The ranking model used 200 trees, \texttt{random\_state=42}, parallel execution, and \texttt{class\_weight=balanced\_subsample}. Features were ordered from highest to lowest importance, and the smallest prefix reaching at least 95\% cumulative importance was retained. The threshold was established before test evaluation.
-
-The procedure retained 28 of 252 encoded features, an 88.89\% reduction, with cumulative importance 0.9501. The selected set includes wireless protection status, radio duration, signal strength, radiotap timing and signal attributes, frame length, data rate, WLAN frame type/subtype, PHY information, and selected encoded indicators. The same 28-feature subset was used for RF, KNN, and CNN reduced configurations so that model families were compared on an identical reduced representation.
-
-\section{Methods}
-\subsection{Random Forest}
-The Random Forest classifier used 200 trees, \texttt{random\_state=42}, \texttt{n\_jobs=-1}, and \texttt{class\_weight=balanced\_subsample}. RF Full used all 252 encoded features and RF Reduced used the selected 28 features. RF offers nonlinear decision boundaries, handles mixed interactions effectively, and provides a natural training-only importance estimate for ranking features.
-
-\subsection{K-Nearest Neighbors}
-KNN used $k=5$, distance weighting, Minkowski distance with $p=2$ (Euclidean distance), and parallel execution where supported. KNN Full used 252 features and KNN Reduced used 28. Because KNN is a lazy learner, conventional training time does not represent its main computational burden. Prediction requires distance calculations against stored examples, making inference latency especially informative for evaluating the value of dimensionality reduction.
-
-\subsection{Convolutional Neural Network}
-The CNN was implemented in PyTorch and evaluated on CPU. The architecture used a one-dimensional convolution from one input channel to 32 channels with kernel size 3 and padding 1, batch normalization, ReLU, and max pooling. A second convolution expanded to 64 channels and was followed by batch normalization, ReLU, and adaptive average pooling. The pooled representation was flattened and passed through a 64-to-32 fully connected layer, ReLU, dropout of 0.20, and a final 32-to-3 classification layer.
-
-Training used Adam with learning rate 0.001, batch size 256, maximum 15 epochs, patience 3, and weighted cross-entropy loss. Training counts of 87,266 Evil Twin, 73,976 Normal, and 920 Rogue AP samples produced approximate class weights of 0.619416, 0.730696, and 58.754348, respectively. The same architecture and training settings were used for full and reduced configurations, making feature count the principal controlled difference.
-
-\subsection{Validation and Frozen Test Procedure}
-The six configurations were first evaluated on validation data. Reduced RF achieved perfect validation classification in this split, reduced KNN achieved Macro F1 of 0.998750, and reduced CNN achieved Macro F1 of 0.987585. These results indicated that the reduced representation remained viable across model families. The feature threshold and algorithm settings were then frozen.
-
-Final evaluation loaded the six frozen models and applied them to the untouched 33,068-row test partition without retraining. Inference timing was repeated five times per model, and average and median inference times were retained. No feature, preprocessing, class-weight, architecture, or hyperparameter decision was changed after the final test results were observed.
-
-\section{Evaluation Metrics and Statistical Analysis}
-The evaluation emphasizes class-balanced metrics and operational cost. For a one-versus-rest class, precision, recall, and F1 are
-\begin{align}
-\mathrm{Precision} &= \frac{TP}{TP+FP}, \\
-\mathrm{Recall} &= \frac{TP}{TP+FN}, \\
-F_1 &= 2\frac{\mathrm{Precision}\cdot\mathrm{Recall}}{\mathrm{Precision}+\mathrm{Recall}}.
-\end{align}
-Macro F1 is the arithmetic mean of class-specific F1 values. False-positive rate is
-\begin{equation}
-\mathrm{FPR}=\frac{FP}{FP+TN},
-\end{equation}
-and Macro FPR is the mean of the three class-specific FPR values. Accuracy and weighted F1 are retained as supplementary summary statistics.
-
-Computational efficiency is represented by feature count, total held-out inference time, and average latency per sample. Per-sample latency is
-\begin{equation}
-\mathrm{Latency}_{\mathrm{sample}} = \frac{\mathrm{Average\ inference\ time}}{33,068}.
-\end{equation}
-Inference was repeated five times for each frozen model to reduce sensitivity to a single timing measurement; both average and median total inference times were saved.
-
-No inferential significance test is reported for classification metrics because the study uses one fixed source-aware held-out test partition rather than repeated independently sampled test sets. Accordingly, differences in test accuracy, Macro F1, and FPR are interpreted descriptively. Timing repetitions characterize runtime stability on the study workstation but are not treated as independent model-performance replications. This distinction avoids overstating statistical certainty from a single held-out corpus.
-
-\section{Results}
-\subsection{Main Held-Out Comparison}
-Table~\ref{tab:results} reports the six frozen configurations. All reduced models achieved higher Macro F1, lower Macro FPR, and lower per-sample inference latency than their full-feature counterparts.
-
-\begin{table}[H]
-\centering
-\caption{Final held-out test performance of full and reduced models.}
-\label{tab:results}
-\resizebox{\textwidth}{!}{\input{tables/table_results.tex}}
-\end{table}
-
-RF Reduced provided the strongest overall efficiency-accuracy balance. Accuracy increased from 0.999819 to 0.999909, Macro F1 increased from 0.998189 to 0.999093, Macro FPR decreased from 0.000100 to 0.000050, and latency decreased from 0.008333 to 0.004323 ms/sample. This corresponds to an approximately 48.1\% reduction in per-sample latency and a 50\% reduction in Macro FPR.
-
-KNN benefited most strongly in proportional runtime terms. KNN Reduced achieved the highest Macro F1 of all six configurations, 0.999797, while decreasing latency from 0.337690 to 0.086818 ms/sample, approximately 74.3\%. Macro FPR dropped from 0.001227 to 0.000200, an approximately 83.7\% reduction. The result is consistent with the expectation that reducing dimensionality substantially lowers the cost of repeated distance calculations.
-
-CNN Reduced also improved over CNN Full. Accuracy increased from 0.988932 to 0.998397, Macro F1 increased from 0.966066 to 0.973856, Macro FPR fell from 0.007009 to 0.000742, and latency dropped from 0.020399 to 0.011255 ms/sample. The Macro FPR reduction is approximately 89.4\%, while latency decreased by approximately 44.8\%. Despite these improvements, CNN remained weaker than RF and KNN on this encoded tabular representation.
-
-Table~\ref{tab:reduction} isolates the effect of dimensionality reduction within each model family. Because the same test partition is used for each full/reduced pair, the table is intended as a descriptive within-family comparison rather than an inferential test. The common 88.89\% feature reduction yields positive Macro F1 changes and large reductions in both FPR and latency for every family.
-
-\begin{table}[H]
-\centering
-\caption{Within-family effect of reducing the encoded representation from 252 to 28 features.}
-\label{tab:reduction}
-\resizebox{\textwidth}{!}{\input{tables/table_reduction_effects.tex}}
-\end{table}
-
-\subsection{Effect of Feature Reduction}
-Figure~\ref{fig:f1} shows Macro F1. The restricted vertical range is intentional because all models are high performing and a full zero-to-one scale would visually hide meaningful differences. The reduced variants outperform their full counterparts in every model family.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.88\textwidth]{figures/figure_macro_f1.pdf}
-\caption{Macro F1-score comparison of full and reduced feature representations on the held-out AWID3 test set.}
-\label{fig:f1}
+\includegraphics[width=5.9in,height=.65\textheight,keepaspectratio]{vector/Figure_1.pdf}
+\caption*{Figure 1: Primary experiment: effect of feature reduction on Macro F1 and inference latency for RF, KNN, and CNN. KNN showed the largest latency reduction and CNN the largest Macro F1 gain. The CNN gain was not reproduced (Appendix H).}
 \end{figure}
 
-Figure~\ref{fig:latency} highlights the computational effect. KNN has the highest absolute latency because prediction requires distance comparisons, but its reduced configuration cuts latency by roughly three quarters. RF is the fastest family in absolute terms, and feature reduction nearly halves its already-low latency.
-
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.88\textwidth]{figures/figure_latency.pdf}
-\caption{Average inference latency per sample for full and reduced feature representations.}
-\label{fig:latency}
+\includegraphics[width=5.9in,height=.65\textheight,keepaspectratio]{vector/Figure_2.pdf}
+\caption*{Figure 2: Average inference latency per sample for full and reduced feature representations on the held-out AWID3 test set.}
 \end{figure}
 
-Figure~\ref{fig:fpr} shows Macro FPR. The full CNN configuration has the largest false-positive rate, while reduced RF has the smallest. Every model family shows lower FPR after feature reduction, indicating that the removed dimensions were not necessary for preserving class separation and may have introduced noise or instability.
-
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.88\textwidth]{figures/figure_macro_fpr.pdf}
-\caption{Macro false-positive rate for full and reduced feature representations.}
-\label{fig:fpr}
+\includegraphics[width=5.9in,height=.65\textheight,keepaspectratio]{vector/Figure_3.pdf}
+\caption*{Figure 3: Macro false-positive rate for full and reduced feature representations on the held-out AWID3 test set.}
 \end{figure}
 
-\subsection{Rogue AP Error Analysis}
-All six configurations achieved Rogue AP recall of 1.00 on the held-out test set, correctly identifying all 194 true Rogue AP observations. Precision differed because some models generated false Rogue AP alerts from Normal traffic. KNN Reduced produced no false Rogue AP predictions, therefore achieving perfect Rogue AP precision and recall on this particular test set. RF Reduced produced one false Rogue AP alert. CNN Reduced produced 32 false Rogue AP alerts and CNN Full produced 34.
+\subsection{Leakage-Sensitivity Ablation of Timing/Counter
+Features}\label{leakage-sensitivity-ablation-of-timingcounter-features}
 
-These differences matter operationally. A detector that catches every true Rogue AP but repeatedly flags benign traffic can impose substantial investigation cost. The result therefore demonstrates why rare-class recall should be interpreted together with precision and false-positive behavior rather than reported alone.
+Removing the six timing/counter-like predictors did not cause the
+reduced models to collapse. RF Ablation22 achieved 0.999546 accuracy,
+0.999696 Macro F1, and 0.000301 Macro FPR, with 15 total test errors.
+KNN Ablation22 achieved 0.999456 accuracy, 0.999635 Macro F1, and
+0.000360 Macro FPR, with 18 errors. CNN Ablation22 achieved 0.998821
+accuracy, 0.996682 Macro F1, and 0.000745 Macro FPR, with 39 errors. All
+three 22-feature models correctly classified all 194 Rogue AP test
+observations. The locally measured per-sample inference latencies were
+0.002360 ms for RF, 0.082145 ms for KNN, and 0.002372 ms for CNN.
+Because software/environment state can influence wall-clock timing, the
+ablation latencies are reported descriptively; the central purpose of
+this sensitivity test is to evaluate whether classification quality
+depends on the six removed predictors.
 
-\subsection{Confusion-Matrix Evidence}
-The complete frozen confusion matrices are included in Appendix~\ref{app:confusions}. Reduced RF made only three total errors across 33,068 test observations, reduced KNN made ten, and reduced CNN made 53. The matrices also show that the main CNN weakness is not missed Rogue AP samples but false Rogue AP labels assigned to Normal traffic.
+\par\medskip\noindent\makebox[\linewidth][c]{\includegraphics[width=\linewidth,height=.82\textheight,keepaspectratio]{vector/Table_5.pdf}}\par\medskip
 
-\section{Discussion}
-\subsection{Answer to the Research Question}
-Within this AWID3 experiment, the answer to the research question is positive. Reducing the encoded feature space from 252 to 28 features improved Macro F1 and lowered Macro FPR and inference latency for RF, KNN, and CNN. The result suggests that the full representation contained redundant, noisy, or operationally unnecessary dimensions and that the selected subset preserved the information most useful for the three-class task.
+The 22-feature confusion matrices were RF {[}{[}16255, 9, 0{]}, {[}6,
+16604, 0{]}, {[}0, 0, 194{]}{]}, KNN {[}{[}16256, 8, 0{]}, {[}10, 16600,
+0{]}, {[}0, 0, 194{]}{]}, and CNN {[}{[}16262, 2, 0{]}, {[}34, 16573,
+3{]}, {[}0, 0, 194{]}{]}, using the class order Evil Twin, Normal, Rogue
+AP. Compared with the original 28-feature reduced models, RF and KNN
+remained near-perfect, while CNN Macro F1 increased from 0.973856 to
+0.996682 while retaining more errors than the classical ablation models.
 
-The improvement across three different model families is important. It reduces the likelihood that the observed benefit is a peculiarity of only one algorithm. RF benefited in both accuracy and speed, KNN benefited dramatically in inference cost, and CNN improved substantially in false-positive behavior and accuracy. The common direction of these changes supports the broader conclusion that compact representations deserve explicit consideration when designing practical wireless IDS pipelines.
+\subsection{Rogue AP Detection}\label{rogue-ap-detection}
 
-\subsection{Model Tradeoffs}
-RF Reduced offered the strongest overall balance: 0.999909 accuracy, 0.999093 Macro F1, 0.000050 Macro FPR, and 0.004323 ms/sample. It made only three total errors. KNN Reduced was slower than RF but achieved the highest Macro F1 and no false Rogue AP predictions. This illustrates the sensitivity of distance-based methods to dimensionality: removing 224 encoded dimensions substantially reduces the amount of work required at prediction time.
+All six configurations achieved Rogue AP recall of 1.00 on the held-out
+test set, meaning that each model correctly identified all 194 true
+Rogue AP observations. Precision differed because some models generated
+false Rogue AP alerts from Normal traffic. KNN Reduced produced no false
+Rogue AP predictions and therefore achieved perfect Rogue AP precision
+and recall on this test set. RF Reduced produced one false Rogue AP
+alert. CNN Reduced produced 32 false Rogue AP alerts, while CNN Full
+produced 34. These differences reinforce the importance of considering
+precision and false positives rather than reporting recall or accuracy
+alone.
 
-CNN also benefited from reduction but remained weaker than the classical models. One plausible explanation is representational mismatch. A one-dimensional convolution assumes useful local structure along the feature sequence, yet one-hot encoded tabular features do not necessarily possess the same locality as images, waveforms, or temporally ordered signals. The comparison therefore does not establish that CNNs are generally inferior for wireless-security problems; it shows that this fixed CNN architecture was less effective for this particular encoded representation and task.
+\subsection{Confusion-Matrix
+Evidence}\label{confusion-matrix-evidence}
 
-\subsection{Relationship to Prior Work}
-The findings are consistent with literature arguing that compact wireless feature sets can preserve strong detection quality. Chatzoglou et al. reported high performance with expert-selected features \citep{chatzoglou2022}; Li et al. associated feature selection with lower computational cost \citep{li2024}; and Jayasekera et al. used a compact AWID3 feature set for edge deployment \citep{jayasekera2026}. The present work contributes a direct full-versus-reduced comparison across RF, KNN, and CNN with identical reduced features and explicit latency and false-positive analysis.
+The complete frozen confusion matrices are provided in Appendix E (Table
+E1). Reduced Random Forest made only 3 total errors across 33,068 test
+observations, reduced KNN made 10, and reduced CNN made 53. The matrices
+also show that the primary CNN weakness was not missed Rogue AP
+observations but false Rogue AP labels assigned to Normal traffic. This
+evidence complements the aggregate metrics by showing the exact error
+structure of each frozen configuration.
 
-These studies should not be compared as if they were identical benchmarks. Differences in attack classes, feature engineering, train/test protocols, class distributions, and hardware make direct numerical superiority claims inappropriate. The relevant agreement is directional: several independent works support the value of careful feature reduction for wireless intrusion detection.
+\section{Discussion}\label{discussion}
 
-\subsection{Operational Implications}
-False positives are critical in operational security because benign alerts consume analyst time and can contribute to alert fatigue. The reduced models improved Macro FPR across all three families. All six configurations detected every Rogue AP test sample, but their precision differed sharply: KNN Reduced produced no false Rogue AP alerts, RF Reduced produced one, and CNN Reduced produced 32. Therefore, an operational choice should consider not only whether attacks are detected, but also how many unnecessary investigations the detector may trigger.
+\subsection{Answer to the Research Question and Main
+Findings}\label{answer-to-the-research-question-and-main-findings}
 
-The measured latencies represent classification-layer inference, not end-to-end packet capture, feature extraction, queueing, network transport, alert generation, or response time. Absolute deployment latency will therefore be higher. Nevertheless, because all models were timed on the same workstation and frozen test set, the within-machine comparisons provide useful evidence that feature reduction reduces classification cost.
+Within the primary source-aware AWID3 experiment, the research question is answered positively. Reducing the encoded representation from 252 to 28 features improved Macro F1 and lowered Macro FPR and inference latency for RF, KNN, and CNN. The frozen-mode verification supported the accuracy, false-positive, and inference-latency improvements across all three families, but the CNN Macro F1 improvement was not reproduced (Appendix H). The evidence supports compact representations without establishing uniform gains for every metric.
 
-The 88.89\% feature reduction may also reduce upstream processing requirements if a deployed implementation can avoid collecting or transforming unused variables. That potential benefit is not directly measured here because the timing experiment begins after the preprocessed feature matrices are available. Future deployment studies should therefore measure complete capture-to-alert latency, not only model inference.
+The strongest overall balance was achieved by RF Reduced, which combined
+0.999093 Macro F1, 0.000050 Macro FPR, 0.004323 ms/sample inference
+latency, and only three total errors. KNN Reduced achieved the highest
+Macro F1 (0.999797) and generated no false Rogue AP predictions, but its
+0.086818 ms/sample latency remained substantially higher than RF. CNN
+Reduced improved markedly relative to CNN Full, particularly in
+false-positive behavior, but still generated 32 false Rogue AP alerts.
+These outcomes indicate that resource efficiency should be interpreted
+jointly across predictive quality, feature count, latency, and
+analyst-facing false alarms rather than reduced to a single speed
+measurement.
 
-\subsection{Deployment Interpretation}
-The model results suggest different deployment roles. RF Reduced is the clearest candidate when the primary objective is a low-latency detector with extremely low false-positive behavior. Its inference latency is the smallest of the six configurations, and its confusion matrix contains only three errors. KNN Reduced is attractive when class-balanced predictive quality is prioritized and memory/storage costs associated with retaining training examples are acceptable. Its Macro F1 is the highest, and it generates no false Rogue AP predictions on the frozen test set, but its inference cost remains substantially higher than RF. CNN Reduced demonstrates that the compact representation also helps the neural model, yet its larger number of false Rogue AP alerts makes it less attractive for this specific configuration.
+\subsection{Why Did Feature Reduction Improve the Original Model
+Results?}\label{why-did-feature-reduction-improve-the-original-model-results}
 
-A practical wireless monitoring system would also need to consider the cost of collecting each retained feature. Some selected variables, such as radio signal and timing attributes, are naturally available in packet-capture or radiotap metadata; others may require particular capture modes, drivers, or interfaces. A 28-feature model is operationally useful only if the required features can be obtained reliably in the target environment. Therefore, a future deployment phase should audit feature availability on the intended sensor platform before treating the reduced representation as implementation-ready.
+For Random Forest, irrelevant or redundant predictors can create
+additional opportunities for low-value candidate splits and can
+distribute importance across correlated dimensions. Although Random
+Forest is comparatively robust to irrelevant variables, a more
+concentrated representation can still simplify the decision process and
+reduce the number of feature values that must be processed during
+prediction. The primary-run combination of fewer errors, lower Macro FPR,
+and approximately 48.1\% lower latency is consistent with a reduced
+space that preserved strong discriminatory information while removing
+unnecessary dimensions.
 
-The current results also illustrate why ``resource efficient'' should not be reduced to one number. Feature count measures representational size, inference latency measures one part of computational cost, and false-positive rate measures analyst-facing operational cost. A detector with marginally faster execution but substantially more false alarms may be less efficient in practice because it shifts cost from the computer to the security analyst. The strongest configuration should therefore be selected by considering these dimensions jointly.
+For KNN, the mechanism is particularly plausible because prediction
+depends directly on distances in feature space. As dimensionality
+increases, many weak dimensions can dilute the contribution of
+informative dimensions and make neighborhoods less discriminative, a
+phenomenon commonly associated with high-dimensional distance-based
+learning. Reducing 224 encoded dimensions also directly lowers the
+number of values involved in each distance computation. The
+primary-run latency reduction of approximately 74.3\%, the improvement in Macro F1, and
+the elimination of false Rogue AP predictions are therefore consistent
+with both lower computational cost and improved neighborhood quality.
 
-\subsection{Limitations}
-Several limitations constrain interpretation. First, the experiment is dataset-dependent and covers only Normal, Evil Twin, and Rogue AP traffic. AWID3 is valuable but cannot represent every environment, device population, wireless driver, channel condition, or adversarial strategy. Second, Rogue AP has only 194 held-out samples. Perfect recall on that class is encouraging but should not be interpreted as proof that the models will detect all Rogue APs in other conditions.
+For CNN, the benefit is more nuanced. The model received an encoded
+tabular vector rather than a naturally spatial signal, so adjacent
+one-hot and numeric positions do not necessarily have the local
+relationships that convolutional filters exploit most effectively.
+Removing weak or redundant dimensions may have simplified this
+artificial feature sequence and reduced opportunities for unstable local
+interactions. That interpretation is consistent with the strong decline in Macro FPR after reduction in both runs. However, the CNN Macro F1 gain was observed only in the primary experiment (Appendix H). It does not establish that CNNs are
+generally inferior for wireless security; rather, it suggests that this
+fixed 1D CNN architecture was less naturally matched to the encoded
+tabular representation than the classical models.
 
-Third, Random Forest importance selected the common 28-feature subset. Although using one shared subset improves cross-model comparability, the selection procedure may favor variables useful to tree-based models. A KNN-optimized or neural-model-specific selection method could produce a different subset. Fourth, timing was measured on one workstation with CPU CNN inference; absolute latency is therefore hardware-specific. Fifth, SourceFile grouping eliminates direct chunk overlap but does not guarantee complete session-, device-, or environmental independence. Finally, very high benchmark accuracy may still reflect stable AWID3-specific patterns despite removal of obvious identifiers and high-cardinality content fields.
+A further caveat is that the common 28-feature subset was selected using
+Random Forest importance. The primary-run gains for KNN and CNN suggest that the subset was not useful only to the ranking model. The verification reproduced the KNN Macro F1 gain but not the CNN Macro F1 gain (Appendix H). Nevertheless, a tree-derived ranking may still favor
+relationships that Random Forest captures well. A stronger causal
+analysis would compare model-agnostic selectors, model-specific
+selectors, random feature subsets of equal size, and incremental
+ablation experiments.
 
-\subsection{Future Work}
-Future research should evaluate the 28-feature representation on additional wireless datasets and independently collected traffic, expand the rare Rogue AP population, and test deployment on edge hardware where CPU utilization, memory, throughput, power, and end-to-end latency can be measured. Repeated group-based resampling or multiple independent capture environments would also support formal statistical comparison rather than descriptive evaluation on a single frozen test set.
+\subsection{Relationship to Prior
+Research}\label{relationship-to-prior-research}
 
-Additional work should compare alternative feature-selection strategies, including model-agnostic methods, mutual information, recursive elimination, permutation importance, and stability-based selection. The task can also be extended to additional AWID3 attack families and to temporal or cross-environment generalization. Finally, the feature pipeline should be assessed under concept drift, changing access-point configurations, and adversarial attempts to mimic the retained features.
+The results align with prior lightweight wireless IDS research but also
+sharpen several comparisons. \citet{chatzoglou2022} showed that 16
+expert-selected 802.11 features could preserve strong detection
+performance, supporting the present finding that a compact
+representation need not reduce predictive quality. \citet{jayasekera2026} reported a compact 27-feature AWID3 representation and a Decision Tree
+Macro F1 of 0.9797, while emphasizing edge-device inference latency; the present 28-feature RF and
+KNN results similarly favor compact classical models, but under a
+narrower three-class, source-aware protocol. \citet{yonbawi2025} found
+CNN more transferable than MLP across AWID/AWID3 settings yet also
+documented imbalance-related false classifications, which is consistent
+with this study\textquotesingle s decision to emphasize Macro F1,
+per-class errors, and false positives rather than accuracy alone.
 
-\section{Conclusion}
-This study evaluated whether substantially reduced feature sets could maintain effective Evil Twin and Rogue AP detection while lowering false-positive behavior and computational cost. Using a source-aware AWID3 split, training-only preprocessing and feature selection reduced the encoded representation from 252 to 28 features without using the held-out test set for feature or model decisions.
+\citet{ledwo2026} likewise argue for evaluating Wi-Fi IDS
+models with confusion matrices, inference time, model size, feature
+analysis, and robustness rather than a single predictive score. The
+present experiment follows the same operational logic by pairing Macro
+F1 and Macro FPR with feature count and per-sample latency. Direct
+numerical ranking across studies would still be inappropriate because
+their datasets, attack definitions, feature spaces, hardware, and
+partitioning protocols differ. The contribution here is therefore not a
+claim of universal superiority; it is the controlled within-study result
+that one shared reduction improved Macro F1, Macro FPR, and latency for RF, KNN, and CNN in the primary frozen AWID3 evaluation. The verification supported the efficiency trends but not the CNN Macro F1 gain (Appendix H).
 
-On the frozen test set, every reduced model improved Macro F1, Macro FPR, and inference latency relative to its full-feature counterpart. RF Reduced provided the strongest overall efficiency-accuracy balance, KNN Reduced achieved the highest Macro F1 and no false Rogue AP predictions, and CNN Reduced improved substantially but retained more false Rogue AP alerts. All six configurations achieved Rogue AP recall of 1.00 on the 194 held-out Rogue AP observations.
+\subsection{Implications for Resource-Constrained Wireless IDS
+Design and
+Deployment}\label{implications-for-resource-constrained-wireless-ids-design-and-deployment}
 
-Within the limits of this AWID3 experiment, the findings support compact feature representations for resource-efficient wireless intrusion detection. The evidence does not establish universal deployment performance; broader claims require external validation, larger rare-class samples, repeated independent evaluation, and end-to-end testing on representative hardware and live wireless environments.
+The results suggest that future wireless IDS design should treat feature
+acquisition and representation size as first-class deployment decisions.
+A detector that requires hundreds of transformed variables can impose
+costs before the classifier executes: packet fields must be captured,
+parsed, converted, imputed, encoded, and moved through memory. A
+28-feature representation creates the possibility of reducing this
+upstream work if the deployment pipeline can avoid collecting or
+transforming unused variables. The present timing experiment does not
+measure that full pipeline, so this remains an implementation
+implication rather than a directly measured gain.
+
+For edge sensors and embedded monitoring appliances, the model tradeoff
+is especially relevant. RF Reduced is the strongest candidate when very
+low inference latency and very low false-positive behavior are
+priorities. KNN Reduced offers exceptional class-balanced performance
+but retains higher prediction cost and the memory burden of storing
+training examples. CNN Reduced shows that neural models can also benefit
+from compact input, but its false Rogue AP alerts would create more
+analyst workload in this configuration. These differences indicate that
+model selection should reflect the target device, alerting workflow,
+memory budget, and cost of false alarms rather than accuracy alone.
+
+The findings also reinforce the operational importance of false
+positives. All six configurations detected all 194 Rogue AP samples, yet
+Rogue AP precision differed because benign observations were sometimes
+labeled as Rogue AP. An operational detector that achieves perfect
+recall while producing unnecessary investigations can still be
+inefficient. Resource efficiency therefore includes both machine cost
+and human response cost.
+
+\subsection{Threats to Validity and
+Limitations}\label{threats-to-validity-and-limitations}
+
+External validity is the largest limitation. The experiment uses a
+single benchmark dataset, AWID3, and only the Normal, Evil Twin, and
+Rogue AP classes selected for this research question. AWID3 is valuable
+because it contains modern enterprise wireless traffic and attacks, but
+no single benchmark can represent every access-point chipset, wireless
+driver, channel condition, physical layout, user population, capture
+interface, or adversarial strategy. The 28-feature subset and the
+observed model ranking may therefore change in another environment.
+
+Rare-class generalizability is also limited. The held-out test contains
+only 194 Rogue AP observations. All six configurations detected those
+194 observations, but perfect recall on a finite benchmark should not be
+interpreted as evidence of perfect Rogue AP detection in deployment. A
+larger and more diverse Rogue AP population, ideally collected
+independently across multiple environments and devices, is required
+before stronger rare-class reliability claims can be made.
+
+Internal validity is strengthened by source-aware partitioning,
+training-only preprocessing, training-only feature selection, and a
+frozen final test, but SourceFile grouping is not equivalent to complete
+session-, device-, user-, or environment-level independence. Separate
+source files may still share stable AWID3-specific characteristics. The
+strong performance could therefore reflect some persistent benchmark
+structure even after obvious identifiers and high-cardinality content
+fields were removed.
+
+A targeted leakage-sensitivity ablation directly examined the six
+timing- and counter-like predictors that raised the strongest
+construct-validity concern. After removing radiotap.timestamp.ts,
+radiotap.mactime, wlan\_radio.timestamp, wlan\_radio.start\_tsf,
+wlan\_radio.end\_tsf, and tcp.seq from the frozen 28-feature set, RF and
+KNN retained Macro F1 scores of 0.999696 and 0.999635, and CNN achieved
+0.996682. All three models continued to identify all 194 Rogue AP
+observations correctly. These results substantially reduce the concern
+that the strong reduced-model performance was dependent solely on those
+six predictors. They do not eliminate all leakage risk, however, because
+other encoded variables may still carry source- or environment-specific
+information and the evaluation remains limited to one dataset and one
+source-aware partition. Residual environment-specific dependencies may also remain in retained predictors such as ip.ttl and tcp.dstport, neither of which was removed in the 22-feature ablation. IP time-to-live values may reflect operating-system defaults, routing behavior, or network topology; TCP destination ports may reflect application services or scenario-specific traffic patterns. Neither variable is inherently a leakage feature. Further feature-group ablation and independent cross-environment evaluation are needed to assess their generalizability.
+
+Feature-selection validity is another concern. Random Forest importance
+produced the common 28-feature subset. Using one shared subset improves
+fairness in the full-versus-reduced comparison, but the selector may
+favor features that interact well with tree-based decision rules.
+KNN-optimized, neural-model-specific, mutual-information,
+permutation-importance, recursive-elimination, or stability-selection
+approaches could yield different representations and potentially
+different model rankings.
+
+Construct validity is constrained by how resource efficiency is
+measured. This study directly measures encoded feature count and
+classification-layer inference latency, and it examines false positives
+as an operational burden. It does not measure complete packet capture,
+feature-extraction latency, CPU utilization, peak memory, model energy
+consumption, storage, network transport, alert generation, or
+containment response. The reported latency should therefore be
+interpreted as model inference cost, not complete capture-to-alert
+delay.
+
+Statistical conclusion validity is also limited because the final
+comparison is descriptive on one frozen held-out test partition. The
+experiment does not claim that the observed within-family improvements
+are statistically significant across independent environments or
+repeated capture campaigns. Repeated group-based resampling, independent
+external test sets, or prospective live captures would provide stronger
+evidence about the stability of the reported differences. The subsequent
+same-split verification (Appendix H) is not an independent replication
+and did not reproduce every primary classification metric exactly.
+
+Finally, timing is hardware-specific. All configurations were compared
+on the same workstation, which supports fair within-machine comparison,
+but absolute values will change with processor architecture, memory
+hierarchy, software versions, thread scheduling, and acceleration
+hardware. CNN inference was CPU-based, so the results do not
+characterize GPU deployment.
+
+\subsection{Future Research}\label{future-research}
+
+Future work should test external validity across independent wireless
+datasets, devices, captures, access points, and attack implementations;
+extend the completed timing/counter ablation with broader feature-group
+removals and alternative selection methods; and use repeated source- or
+session-grouped evaluation. Deployment studies should also measure
+end-to-end capture-to-alert latency, preprocessing cost, memory,
+throughput, power consumption, model size, and false-alert burden on
+constrained hardware. Broader testing against additional wireless
+attacks, concept drift, adversarial adaptation, and newer Wi-Fi
+environments would determine whether the compact representation remains
+effective outside the current AWID3 benchmark.
+
+\section{Conclusion}\label{conclusion}
+
+This study showed that substantial feature reduction can preserve or
+improve Evil Twin and Rogue Access Point detection while reducing
+operational burden. In the primary source-aware AWID3 experiment, reducing the
+encoded representation from 252 to 28 features improved Macro F1 and lowered Macro
+false-positive rate and inference latency across RF, KNN, and CNN; RF
+Reduced provided the strongest efficiency-performance balance and KNN
+Reduced achieved the highest Macro F1. A targeted 22-feature
+leakage-sensitivity ablation then removed six timing/counter-like
+predictors. RF and KNN still achieved Macro F1 scores of 0.999696 and
+0.999635, CNN achieved 0.996682, and all three models detected all 194
+Rogue AP observations. This materially reduces the concern that the
+primary reduced-model results depended solely on those six fields, while
+not eliminating every dataset- or capture-specific dependency. Overall,
+compact selected features supported accurate, resource-efficient
+detection, while broader deployment claims still require independent
+validation. A subsequent execution of the refactored pipeline reproduced
+the principal accuracy, false-positive and latency trends, but not the
+primary CNN Macro F1 improvement. Four of nine confusion matrices
+matched exactly; Appendix H documents the differences without replacing
+the original results.
+
+\printbibliography[heading=bibintoc,title={References}]
+
+\section*{Appendix A. Dataset and Split
+Summary}\label{appendix-a.-dataset-and-split-summary}
+
+The combined research dataset contained 212,274 observations: 106,137
+Normal, 104,827 Evil Twin, and 1,310 Rogue AP. All attack observations
+were retained, while Normal traffic was sampled to match the total
+number of attack observations. SourceFile provenance was preserved for
+splitting but excluded from modeling.
+
+Source overlap between every pair of partitions was zero. The split used
+random seed 121 and was selected from candidate group-based splits while
+requiring adequate Rogue AP representation in validation and test.
+
+\section*{Appendix B. Preprocessing
+Summary}\label{appendix-b.-preprocessing-summary}
+
+• Original combined representation: 255 columns including SourceFile.\\
+• Completely empty columns removed: 50.\\
+• Constant columns removed: 40.\\
+• Raw/leakage-risk fields removed: 10.\\
+• Address/identifier fields removed: 7.\\
+• Candidate predictors after initial cleaning: 146.\\
+• High-cardinality/content-oriented fields removed: 17.\\
+• Numeric-like fields explicitly converted: 46.\\
+• Training-empty fields removed after conversion: 6.\\
+• Final raw predictor count: 123 (83 numeric, 40 categorical).\\
+• Final full encoded feature count: 252.
+
+\section*{Appendix C. Feature Selection
+Summary}\label{appendix-c.-feature-selection-summary}
+
+The feature-ranking Random Forest used 200 trees, random\_state=42,
+n\_jobs=-1, and balanced\_subsample class weighting. Features were
+ranked using training-only importance. The smallest subset reaching 95\%
+cumulative importance contained 28 features, for an 88.89\% reduction
+from 252 encoded features and cumulative importance of 0.9501.
+
+The highest-ranked encoded features include categorical WLAN tag patterns and numeric WLAN and radiotap fields. Table C1 reports the exact archived encoded names and ranks. Several retained fields are timing- or counter-like and may encode
+capture-session information as well as behavior relevant to the
+classification task; this is identified as a threat to validity in
+Section 5.5 and was examined through the completed 22-feature ablation
+in Sections 3.15 and 4.4. The full 28-feature ordered list is retained
+in AWID3\_selected\_features.csv generated by the experimental workflow.
+
+\par\medskip\noindent\makebox[\linewidth][c]{\includegraphics[width=\linewidth,height=.82\textheight,keepaspectratio]{vector/Table_C1.pdf}}\par\medskip
+
+\section*{Appendix D. Reproducibility
+Artifacts}\label{appendix-d.-reproducibility-artifacts}
+
+The local reproducibility package contains README.md, requirements.txt,
+environment.txt, split\_manifest.json, eight numbered source scripts,
+reproduce.py, run\_paths.py, and archived primary and ablation results
+and feature lists in results/. The paper build scripts generate the
+vector figures and numerical tables from archived evidence CSV files in paper/evidence/. The
+combined AWID3 dataset and trained models are not redistributed.
+Frozen-mode execution restores the historical 28 features by name;
+dynamic selection remains available as a separate procedure. The
+22-feature ablation removes six specified predictors from the frozen
+subset. New execution outputs are isolated in runs/. Appendix H reports
+the successful verification and its limitations. The repository README identifies the authoritative manuscript and reproduction commands.
+
+\section*{Appendix E. Final Held-Out Test Confusion
+Matrices}\label{appendix-e.-final-held-out-test-confusion-matrices}
+
+For completeness, the six final held-out confusion matrices are provided
+below. Rows represent actual classes and columns represent predicted
+classes. These values correspond to the frozen 33,068-row test
+evaluation reported in the Results section.
+
+\par\medskip\noindent\makebox[\linewidth][c]{\includegraphics[width=\linewidth,height=.82\textheight,keepaspectratio]{vector/Table_E1.pdf}}\par\medskip
+
+The reduced Random Forest made 3 total errors, reduced KNN made 10, and
+reduced CNN made 53. All six models correctly detected all 194 Rogue AP
+observations; differences in Rogue AP precision arose from false Rogue
+AP predictions among Normal observations.
+
+\section*{Appendix F. Threat Model and Classification
+Task}\label{appendix-f.-threat-model-and-classification-task}
+
+The classification task is intentionally narrower than general-purpose
+wireless intrusion detection. Each observation belongs to one of three
+labels: Normal, Evil Twin, or Rogue AP. The objective is not to identify
+the identity of an attacker or to infer intent from packet content; it
+is to determine whether observed wireless behavior is consistent with
+legitimate activity or with one of the two unauthorized-access-point
+threat categories represented in the selected AWID3 collections. A
+deployed detector would normally operate as one component of a broader
+wireless-security workflow that includes packet capture, device
+inventory, access-point authorization, analyst review, and response.
+
+The assumed adversary can imitate obvious identifiers and can attempt to
+make a malicious access point resemble legitimate infrastructure. The
+learning models therefore rely on a combination of radio, timing, frame,
+and protocol-derived evidence rather than a single SSID or MAC address.
+At the same time, the experiment avoids raw identifiers and
+high-cardinality content fields that could encourage memorization of
+source-specific artifacts. The study does not assume that every Rogue AP
+is actively malicious; an unauthorized AP can also arise through
+accidental or policy-violating deployment. The security objective is
+therefore detection of unauthorized wireless infrastructure, not
+attribution of motive.
+
+The task is evaluated offline on AWID3 rather than through live
+containment. Accordingly, the phrase ``real-time suitability'' refers to
+whether the classification stage is sufficiently lightweight to support
+a real-time monitoring pipeline, not to a claim that the present
+implementation performs complete capture, feature extraction, detection,
+localization, containment, and response in a live network. This framing
+keeps the experimental claim aligned with the measured variables:
+predictive quality, false-positive behavior, feature count, and
+inference latency.
+
+\section*{Appendix G. Experimental Integrity
+Controls}\label{appendix-g.-experimental-integrity-controls}
+
+Several controls were used to make the comparison auditable. First,
+provenance was retained through the SourceFile field, which made overlap
+checks explicit rather than implicit. Second, all learned preprocessing
+parameters were fitted on training data only; validation and test
+partitions were transformed by the frozen training-fitted pipeline.
+Third, feature ranking was also performed on training data only, and the
+95\% cumulative-importance threshold was fixed before final test
+evaluation. Fourth, the same reduced feature subset was used by all
+three model families, preventing each model from receiving a separately
+optimized feature representation that would complicate the
+full-versus-reduced comparison.
+
+The primary test was treated as a one-way boundary for model selection.
+No primary configuration was retuned after its held-out evaluation. The
+subsequent targeted ablation and frozen-mode verification reused the
+same test partition; they are supplementary analyses, not independent
+external validation. Repeated adaptation to this partition would weaken
+its value as a held-out test.
+
+\section*{Appendix H. End-to-End Reproducibility Verification}
+
+On November 29, 2026, the refactored frozen-mode pipeline completed all
+eight scripts with exit code zero. The original source-aware split
+counts (162,162 training, 17,044 validation, 33,068 test) and encoded
+feature counts (252, 28 and 22) were reconstructed. SHA-256 checksum comparisons before and after the verification run confirmed that the archived results remained unchanged.
+
+The observed verification environment was Windows 11 build 26300, ASUS
+Zenbook S14 UX5406AA, Intel Core Ultra 9 386H (16 cores and 16 logical
+processors), 31.38 GB reported RAM, Python 3.13.14, NumPy 2.5.3, pandas
+3.0.6, scikit-learn 1.9.1, SciPy 1.18.1, Joblib 1.6.0, Matplotlib 3.11.2
+and PyTorch 2.15.0+cpu (16 intra-op and inter-op threads; CUDA
+unavailable). Historical package versions have not been established.
+
+\par\medskip\noindent\makebox[\linewidth][c]{\includegraphics[width=\linewidth,height=.82\textheight,keepaspectratio]{vector/Table_H1.pdf}}\par\medskip
+
+\par\medskip\noindent\makebox[\linewidth][c]{\includegraphics[width=\linewidth,height=.82\textheight,keepaspectratio]{vector/Table_H2.pdf}}\par\medskip
+
+Four configurations matched their original confusion matrices: RF
+Reduced and all three ablation models. RF Full and both KNN
+configurations each had two additional errors. CNN Full had 197 fewer
+errors, whereas CNN Reduced had 66 additional errors. All nine
+verification configurations detected all 194 Rogue AP observations.
+
+The verification preserved the within-family improvements in accuracy,
+Macro FPR and inference latency. Macro F1 improvement was not
+consistent: the reduced CNN scored below the full CNN in the
+verification run. Timing differences are expected under changing runtime
+conditions; the causes of classification differences have not been
+established. The dynamic selector was not tested end to end. This
+same-split verification does not establish external validity, exact
+numerical reproducibility of all models, or capture-to-alert latency.
+Original results remain the primary findings.
 
 \clearpage
-\printbibliography[title={References}]
+\section*{Appendix I. Response to Instructor
+Feedback}\label{appendix-i.-response-to-instructor-feedback}
 
-\clearpage
-\appendix
-\section{Dataset and Preprocessing Audit}
-The combined research dataset contained 212,274 observations: 106,137 Normal, 104,827 Evil Twin, and 1,310 Rogue AP. All attack observations were retained, while Normal traffic was sampled to match the total attack count. SourceFile provenance was preserved for splitting and excluded from modeling. Source overlap between every pair of partitions was zero. The selected split used random seed 121 and was chosen from candidate source-grouped splits while requiring adequate Rogue AP representation in validation and test.
+The draft was revised in response to instructor feedback emphasizing
+stronger scholarly synthesis, deeper interpretation of the
+feature-reduction result, expanded threats to validity, broader
+implications, and reference consistency. The table below documents how
+each major feedback theme was addressed without changing the frozen
+experimental results.
 
-Preprocessing removed 50 empty columns, 40 constant columns, 10 raw/leakage-risk fields, and 7 address/identifier fields. After initial cleaning, 146 candidate predictors remained. Seventeen high-cardinality/content-oriented fields were removed, 46 numeric-like fields were explicitly converted, and 6 training-empty fields were removed. The final raw predictor count was 123: 83 numeric and 40 categorical. One-hot encoding and numeric scaling produced 252 encoded features.
+The primary six-model results remained frozen. The later 22-feature
+ablation reused the same partition as a sensitivity analysis and did not
+replace the primary results.
 
-\section{Feature Selection Audit}
-The training-only feature-ranking Random Forest used 200 trees, \texttt{random\_state=42}, \texttt{n\_jobs=-1}, and balanced-subsample class weighting. The smallest subset reaching 95\% cumulative importance contained 28 features, an 88.89\% reduction from 252 encoded features, with cumulative importance 0.9501.
-
-The selected representation is dominated by wireless frame-control, radio-duration, signal-strength, radiotap timing, frame-length, data-rate, WLAN type/subtype, and PHY-related fields. The complete ordered set of 28 retained encoded features is provided below for audit and interpretation.
-
-\input{tables/table_selected_features.tex}
-
-\section{Final Held-Out Confusion Matrices}\label{app:confusions}
-\small
-\begin{center}
-\input{tables/table_confusion_matrices.tex}
-\end{center}
-\normalsize
-
-The reduced Random Forest made 3 total errors, reduced KNN made 10, and reduced CNN made 53. All six models correctly detected all 194 Rogue AP observations; differences in Rogue AP precision arose from false Rogue AP predictions among Normal observations.
-
-\section{Threat Model and Classification Task}
-The classification task is intentionally narrower than general-purpose wireless intrusion detection. Each observation belongs to one of three labels: Normal, Evil Twin, or Rogue AP. The objective is not to identify the identity of an attacker or to infer intent from packet content; it is to determine whether the observed wireless behavior is consistent with legitimate activity or with one of the two unauthorized-access-point threat categories represented in the selected AWID3 collections. This distinction matters because a deployment detector would normally operate as one component of a broader wireless-security workflow that includes packet capture, device inventory, access-point authorization, analyst review, and response.
-
-The assumed adversary can imitate obvious identifiers and can attempt to make a malicious access point resemble legitimate infrastructure. The learning models therefore rely on a combination of radio, timing, frame, and protocol-derived evidence rather than a single SSID or MAC address. At the same time, the experiment avoids using raw identifiers and high-cardinality content fields that could allow a model to memorize source-specific artifacts instead of learning patterns that are useful for classification. The study does not assume that every Rogue AP is actively malicious; an unauthorized AP can also arise through accidental or policy-violating deployment. The security objective is therefore detection of unauthorized wireless infrastructure, not attribution of motive.
-
-The task is evaluated offline on AWID3 rather than through live containment. Accordingly, the phrase ``real-time suitability'' refers to whether the classification stage is sufficiently lightweight to support a real-time monitoring pipeline, not to a claim that the present implementation performs complete capture, feature extraction, detection, localization, containment, and response in a live network. This framing keeps the experimental claim aligned with the measured variables: predictive quality, false-positive behavior, feature count, and inference latency.
-
-\section{Experimental Integrity Controls}
-Several controls were used to make the comparison auditable. First, provenance was retained through the SourceFile field, which made overlap checks explicit rather than implicit. Second, all learned preprocessing parameters were fitted on training data only; validation and test partitions were transformed by the frozen training-fitted pipeline. Third, feature ranking was also performed on training data only, and the 95\% cumulative-importance threshold was fixed before final test evaluation. Fourth, the same reduced feature subset was used by all three model families, preventing each model from receiving a separately optimized feature representation that would complicate the full-versus-reduced comparison.
-
-The final test was treated as a one-way boundary. Test labels were used only to compute the reported metrics after model settings were frozen. No result from the held-out test triggered additional feature engineering, architecture changes, threshold changes, class-weight changes, or hyperparameter tuning. This rule is important because repeated adaptation to a nominally held-out test set would gradually convert it into another development set and would weaken the credibility of the final comparison.
-
-\section{Repository and Reproducibility Artifacts}
-The complete implementation is maintained at \url{https://github.com/Tamaranimi/COSC735-Wireless-Security-ML}. The repository includes the source-aware split, feature-preparation and feature-selection code, RF/KNN/CNN training code, frozen held-out evaluation, final result CSV files, selected-feature data, confusion-matrix data, and figure/table source files. The AWID3 dataset itself is not redistributed. Fixed seeds, frozen preprocessing artifacts, selected-feature lists, saved models, and machine-readable result files support audit of the reported workflow.
+\par\medskip\noindent\makebox[\linewidth][c]{\includegraphics[width=\linewidth,height=.82\textheight,keepaspectratio]{vector/Table_I1.pdf}}\par\medskip
 
 \end{document}

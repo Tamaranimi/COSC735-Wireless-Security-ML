@@ -6,7 +6,8 @@ from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-ROOT = Path(__file__).resolve().parents[1]
+from run_paths import run_root, REPO
+ROOT = run_root()
 
 # Columns removed during the initial cleaning pass. These are fields absent from
 # the 148-column cleaned split files used in the experiment.
@@ -60,7 +61,7 @@ EXPECTED_EMPTY = ['smb2.buffer_code','smb2.pid','smb2.sesid','smb2.tid','dns.id'
 def clean_frame(df, numeric_like=None, empty_cols=None):
     X = df.drop(columns=['Label','SourceFile'] + INITIAL_REMOVE + HIGH_CARDINALITY_REMOVE, errors='ignore').copy()
     if numeric_like is None:
-        object_cols = list(X.select_dtypes(include=['object']).columns)
+        object_cols = list(X.select_dtypes(include=['object', 'string']).columns)
         numeric_like = [c for c in object_cols if c not in CATEGORICAL]
     for c in numeric_like:
         if c in X:

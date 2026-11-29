@@ -2,9 +2,10 @@ from pathlib import Path
 import json
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
+from run_paths import run_root, REPO
+ROOT = run_root()
 DATA = ROOT / "AWID3_EvilTwin_RogueAP_WithSource.csv"
-MANIFEST = ROOT / "split_manifest.json"
+MANIFEST = REPO / "split_manifest.json"
 
 with MANIFEST.open() as f:
     manifest = json.load(f)

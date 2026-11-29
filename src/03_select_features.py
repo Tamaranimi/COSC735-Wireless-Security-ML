@@ -4,7 +4,30 @@ import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 
-ROOT = Path(__file__).resolve().parents[1]
+from run_paths import run_root, REPO
+ROOT = run_root()
+import os
+
+mode = os.environ.get('AWID3_SELECTION_MODE', 'frozen')
+if mode not in ('frozen', 'dynamic'):
+    raise ValueError('Invalid selection mode')
+feature_names = pd.read_csv(ROOT / 'AWID3_full_feature_names_v3.csv')['Feature'].tolist()
+if len(feature_names) != 252 or len(set(feature_names)) != 252:
+    raise ValueError('Expected 252 unique encoded feature names')
+if mode == 'frozen':
+    selected = pd.read_csv(REPO / 'results' / 'AWID3_selected_features.csv').sort_values('Rank')
+    names = selected['Feature'].tolist()
+    if len(names) != 28 or len(set(names)) != 28 or selected['Rank'].tolist() != list(range(1, 29)):
+        raise ValueError('Invalid frozen feature list')
+    missing = set(names) - set(feature_names)
+    if missing:
+        raise ValueError(f'Missing frozen features: {sorted(missing)}')
+    idx = np.array([feature_names.index(n) for n in names], dtype=int)
+    selected.to_csv(ROOT / 'AWID3_selected_features.csv', index=False)
+    joblib.dump(idx, ROOT / 'AWID3_selected_feature_indices.joblib')
+    print('Frozen 28 features restored; importance values are historical, not refitted.')
+    raise SystemExit(0)
+
 X_train, y_train = joblib.load(ROOT / 'train_full.joblib')
 feature_names = pd.read_csv(ROOT / 'AWID3_full_feature_names_v3.csv')['Feature'].to_numpy()
 

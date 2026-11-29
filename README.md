@@ -1,70 +1,42 @@
 # COSC 735 — Resource-Efficient ML for Evil Twin and Rogue AP Detection
 
-This repository contains the reproducibility code, results, and research-paper materials for the COSC 735 final research project:
-
 **Resource-Efficient Machine Learning for Real-Time Evil Twin and Rogue Access Point Detection in Wireless Networks**
 
-## Final Research Paper
+## Study design and archived evidence
 
-The final paper is available here:
+AWID3; Normal, Evil_Twin, RogueAP. Source-aware split (seed 121): 162,162 training, 17,044 validation, 33,068 test rows; no SourceFile overlap. RF, KNN and CNN were evaluated with 252 encoded features and a frozen 28-feature subset (88.89% reduction). A subsequent sensitivity experiment removed six timing/counter predictors, leaving 22 features (91.27% reduction relative to 252). This reused the same test partition and is not external validation.
 
-- [COSC735 Final Paper (PDF)](paper/COSC735_Final_Paper.pdf)
+`results/` holds archived primary metrics, the original ranked feature list, and the three ablation evidence files. Do not overwrite these files. `split_manifest.json` records source membership. `environment.txt` describes the observed November 29 environment, not a proven historical environment or tested lock.
 
-The `paper/` directory contains the manuscript source, bibliography, reproducible figures and tables, CSV result files, and supporting scripts used to reproduce the paper assets.
+## Data prerequisite
 
-### Paper Package
+AWID3 is not redistributed. Obtain the original data from its provider. Supply the combined CSV `AWID3_EvilTwin_RogueAP_WithSource.csv` used for this study, preserving original columns, row order, exact source identifiers from `split_manifest.json`, and labels Normal, Evil_Twin, RogueAP. The split script checks row and class counts. The archive does not contain the original combination/extraction script or raw capture data; constructing the identical combined CSV from scratch remains an unverified prerequisite. Do not substitute a random split.
 
-- `paper/main.tex` — LaTeX manuscript source
-- `paper/references.bib` — bibliography used by the manuscript
-- `paper/figures/` — generated PDF and PNG versions of the final figures
-- `paper/tables/` — generated LaTeX tables used in the manuscript
-- `paper/results/` — CSV source files for tables, figures, split summaries, selected features, and confusion matrices
-- `paper/scripts/generate_figures.py` — regenerates the final figures from saved CSV results
-- `paper/scripts/generate_tables.py` — regenerates the LaTeX tables from saved CSV results
-- `paper/README.md` — paper-specific reproducibility information
+## Reproduce experiments
 
-## Study Design
+From repository root, install the general dependencies in an appropriate Python environment (`python -m pip install -r requirements.txt`). Consult the official PyTorch installation instructions for a CPU build. Exact installation from scratch has not been tested.
 
-- Dataset: AWID3
-- Classes: `Normal`, `Evil_Twin`, `RogueAP`
-- Final source-aware split: 162,162 train / 17,044 validation / 33,068 test
-- No `SourceFile` overlap across partitions
-- Full encoded representation: 252 features
-- Reduced representation: 28 features
-- Feature reduction: 88.89%
-- Models: Random Forest, KNN, CNN
-- Final evaluation: frozen held-out test set
+```powershell
+python src/reproduce.py --data AWID3_EvilTwin_RogueAP_WithSource.csv --name frozen_run_01 --ablation
+```
 
-## Repository Structure
+The runner copies the input into a new ignored `runs/frozen_run_01/` directory and runs scripts 01–08 in order. It refuses to reuse an existing run name. Outputs, models and generated figures stay in that directory. Omit `--ablation` to run only the six primary configurations. This is a new training/evaluation run, not a guarantee of identical metrics or timings.
 
-- `src/01_source_aware_split.py` — recreates the final source-aware split
-- `src/02_prepare_features.py` — applies the documented V3 preprocessing
-- `src/03_select_features.py` — performs Random Forest feature selection
-- `src/04_train_rf_knn.py` — trains full and reduced RF and KNN models
-- `src/05_train_cnn.py` — trains full and reduced CNN models
-- `src/06_evaluate_final_test.py` — performs frozen held-out test evaluation
-- `src/07_create_figures.py` — creates the final experiment figures
-- `split_manifest.json` — exact source-file membership for train, validation, and test
-- `results/` — selected features and final held-out test results
-- `paper/` — final paper, LaTeX source, figures, tables, CSVs, and supporting scripts
+For a separate dynamic feature-selection experiment:
 
-## Data
+```powershell
+python src/reproduce.py --data AWID3_EvilTwin_RogueAP_WithSource.csv --name dynamic_run_01 --mode dynamic
+```
 
-The AWID3 dataset is not redistributed in this repository.
+Script 03 defaults to the archived 28 feature names in rank order; it maps them onto the newly encoded matrix and fails if names are missing. Historical importance values are not newly fitted. Dynamic mode retains the original training-only RF ranking and 95% cumulative threshold. A later selector run was documented as yielding 30 features; its cause has not been established. Dynamic outputs must not be substituted for the published 28-feature results. Script 08 independently reconstructs the frozen 28 and removes the six specified predictors. The runner does not combine dynamic mode with ablation.
 
-The scripts expect a combined file named:
+Scripts 01–08 cover source splitting, preprocessing, selection, RF/KNN training, CNN training, evaluation, figures and ablation. Run through the runner rather than invoking scripts directly. New outputs require independent comparison with archived evidence; latency is hardware and execution dependent.
 
-`AWID3_EvilTwin_RogueAP_WithSource.csv`
+## Paper artifacts
 
-with the original AWID3 columns plus `SourceFile` and `Label`.
+- [Revised final paper (PDF)](paper/COSC735_Final_Paper.pdf) — authoritative fixed-layout manuscript, 27 pages.
+- [Synchronized Word manuscript](paper/COSC735_Synchronized.docx) — editable text/equations and high-resolution table/figure images.
+- [Manuscript source and instructions](paper/README.md) — APA author–date bibliography, all 13 regenerable vector PDFs, archived evidence and build scripts.
+- [Literature audit](paper/LITERATURE_AUDIT.md) — publication-record verification and limitations.
 
-## Reproduction Order
-
-```bash
-python src/01_source_aware_split.py
-python src/02_prepare_features.py
-python src/03_select_features.py
-python src/04_train_rf_knn.py
-python src/05_train_cnn.py
-python src/06_evaluate_final_test.py
-python src/07_create_figures.py
+The frozen-mode verification on November 29, 2026 completed all eight scripts and evaluated nine configurations; four confusion matrices matched exactly. The original results remain authoritative. See Appendix H. No dataset or trained models are redistributed.

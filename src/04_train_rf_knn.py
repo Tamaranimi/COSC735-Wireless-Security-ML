@@ -3,7 +3,8 @@ import joblib
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.neighbors import KNeighborsClassifier
 
-ROOT = Path(__file__).resolve().parents[1]
+from run_paths import run_root, REPO
+ROOT = run_root()
 X_train, y_train = joblib.load(ROOT / 'train_full.joblib')
 selected_idx = joblib.load(ROOT / 'AWID3_selected_feature_indices.joblib')
 X_train_reduced = X_train[:, selected_idx]

@@ -16,7 +16,8 @@ class CNN1D(torch.nn.Module):
         self.head = torch.nn.Sequential(torch.nn.Flatten(), torch.nn.Linear(64,32), torch.nn.ReLU(), torch.nn.Dropout(0.20), torch.nn.Linear(32,3))
     def forward(self,x): return self.head(self.net(x))
 
-ROOT = Path(__file__).resolve().parents[1]
+from run_paths import run_root, REPO
+ROOT = run_root()
 X_test, y_test = joblib.load(ROOT / 'test_full.joblib')
 idx = joblib.load(ROOT / 'AWID3_selected_feature_indices.joblib')
 

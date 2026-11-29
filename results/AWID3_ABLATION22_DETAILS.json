@@ -1,0 +1,191 @@
+{
+  "Frozen_28_Features": [
+    "categorical__wlan.tag_1-1-1-1-1",
+    "numeric__wlan.fc.protected",
+    "numeric__wlan_radio.duration",
+    "categorical__wlan.tag_1-1-1-1-1-1-1-1-1-1-1-1-1",
+    "numeric__wlan_radio.signal_dbm",
+    "numeric__radiotap.timestamp.ts",
+    "numeric__frame.len",
+    "numeric__wlan_radio.data_rate",
+    "numeric__wlan.duration",
+    "numeric__wlan.fc.type",
+    "numeric__radiotap.dbm_antsignal",
+    "numeric__radiotap.mactime",
+    "numeric__wlan_radio.timestamp",
+    "numeric__wlan_radio.end_tsf",
+    "numeric__wlan_radio.start_tsf",
+    "numeric__frame.time_delta",
+    "numeric__wlan.fc.subtype",
+    "numeric__radiotap.datarate",
+    "numeric__wlan_radio.phy",
+    "categorical__radiotap.present.tsft_0-0-0",
+    "numeric__radiotap.length",
+    "numeric__frame.time_delta_displayed",
+    "categorical__wlan.fc.ds_0x00000000",
+    "categorical__wlan.fc.ds_0x00000002",
+    "numeric__tcp.seq",
+    "categorical__radiotap.present.tsft_1-0-0",
+    "numeric__ip.ttl",
+    "numeric__tcp.dstport"
+  ],
+  "Removed_6_Features": [
+    "numeric__radiotap.timestamp.ts",
+    "numeric__radiotap.mactime",
+    "numeric__wlan_radio.timestamp",
+    "numeric__wlan_radio.end_tsf",
+    "numeric__wlan_radio.start_tsf",
+    "numeric__tcp.seq"
+  ],
+  "Ablation_22_Features": [
+    "categorical__wlan.tag_1-1-1-1-1",
+    "numeric__wlan.fc.protected",
+    "numeric__wlan_radio.duration",
+    "categorical__wlan.tag_1-1-1-1-1-1-1-1-1-1-1-1-1",
+    "numeric__wlan_radio.signal_dbm",
+    "numeric__frame.len",
+    "numeric__wlan_radio.data_rate",
+    "numeric__wlan.duration",
+    "numeric__wlan.fc.type",
+    "numeric__radiotap.dbm_antsignal",
+    "numeric__frame.time_delta",
+    "numeric__wlan.fc.subtype",
+    "numeric__radiotap.datarate",
+    "numeric__wlan_radio.phy",
+    "categorical__radiotap.present.tsft_0-0-0",
+    "numeric__radiotap.length",
+    "numeric__frame.time_delta_displayed",
+    "categorical__wlan.fc.ds_0x00000000",
+    "categorical__wlan.fc.ds_0x00000002",
+    "categorical__radiotap.present.tsft_1-0-0",
+    "numeric__ip.ttl",
+    "numeric__tcp.dstport"
+  ],
+  "RF_Fit_Seconds": 1.486747800023295,
+  "KNN_Fit_Seconds": 0.17575589998159558,
+  "CNN_Fit_Seconds": 84.33706699998584,
+  "CNN_Best_Epoch": 12,
+  "CNN_Best_Validation_Macro_F1": 0.9946986354920493,
+  "Results": [
+    {
+      "Model": "RF Ablation22",
+      "Feature_Count": 22,
+      "Accuracy": 0.9995463892584976,
+      "Macro_Precision": 0.9996964248618329,
+      "Macro_Recall": 0.9996951341397939,
+      "Macro_F1": 0.999695773949513,
+      "Weighted_F1": 0.9995463888189825,
+      "Macro_FPR": 0.00030130145392704186,
+      "Evil_Twin_FPR": 0.00035705784337062603,
+      "Normal_FPR": 0.0005468465184104995,
+      "RogueAP_FPR": 0.0,
+      "Average_Inference_Time_Seconds": 0.07803375996882096,
+      "Median_Inference_Time_Seconds": 0.07631440000841394,
+      "Latency_Per_Sample_ms": 0.002359796781444931,
+      "Confusion_Matrix": [
+        [
+          16255,
+          9,
+          0
+        ],
+        [
+          6,
+          16604,
+          0
+        ],
+        [
+          0,
+          0,
+          194
+        ]
+      ],
+      "Timing_Repeats_Seconds": [
+        0.07967439998174086,
+        0.07631440000841394,
+        0.07594169996445999,
+        0.08524999994551763,
+        0.07298829994397238
+      ]
+    },
+    {
+      "Model": "KNN Ablation22",
+      "Feature_Count": 22,
+      "Accuracy": 0.9994556671101972,
+      "Macro_Precision": 0.9996345083791219,
+      "Macro_Recall": 0.9996353563749804,
+      "Macro_F1": 0.9996349299100556,
+      "Weighted_F1": 0.9994556674567706,
+      "Macro_FPR": 0.00036039406658679206,
+      "Evil_Twin_FPR": 0.00059509640561771,
+      "Normal_FPR": 0.00048608579414266616,
+      "RogueAP_FPR": 0.0,
+      "Average_Inference_Time_Seconds": 2.7163545599905774,
+      "Median_Inference_Time_Seconds": 2.744359899952542,
+      "Latency_Per_Sample_ms": 0.08214450707604262,
+      "Confusion_Matrix": [
+        [
+          16256,
+          8,
+          0
+        ],
+        [
+          10,
+          16600,
+          0
+        ],
+        [
+          0,
+          0,
+          194
+        ]
+      ],
+      "Timing_Repeats_Seconds": [
+        2.744359899952542,
+        2.8587041000137106,
+        2.6166041999822482,
+        2.7670543999993242,
+        2.595050200005062
+      ]
+    },
+    {
+      "Model": "CNN Ablation22",
+      "Feature_Count": 22,
+      "Accuracy": 0.9988206120720938,
+      "Macro_Precision": 0.9941881694610158,
+      "Macro_Recall": 0.9992164850901327,
+      "Macro_F1": 0.9966821616169206,
+      "Weighted_F1": 0.9988208731356019,
+      "Macro_FPR": 0.0007453689187940007,
+      "Evil_Twin_FPR": 0.002023327779100214,
+      "Normal_FPR": 0.00012152144853566654,
+      "RogueAP_FPR": 9.125752874612155e-05,
+      "Average_Inference_Time_Seconds": 0.07844900001073256,
+      "Median_Inference_Time_Seconds": 0.07331730000441894,
+      "Latency_Per_Sample_ms": 0.0023723539376657964,
+      "Confusion_Matrix": [
+        [
+          16262,
+          2,
+          0
+        ],
+        [
+          34,
+          16573,
+          3
+        ],
+        [
+          0,
+          0,
+          194
+        ]
+      ],
+      "Timing_Repeats_Seconds": [
+        0.11028209998039529,
+        0.058596800023224205,
+        0.08981100004166365,
+        0.07331730000441894,
+        0.06023780000396073
+      ]
+    }
+  ]
+}

@@ -7,7 +7,8 @@ from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
 from sklearn.metrics import f1_score
 
-ROOT = Path(__file__).resolve().parents[1]
+from run_paths import run_root, REPO
+ROOT = run_root()
 LABELS = ['Evil_Twin', 'Normal', 'RogueAP']
 label_to_int = {label:i for i,label in enumerate(LABELS)}
 
